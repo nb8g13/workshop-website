@@ -120,3 +120,24 @@ button:focus-visible, a:focus-visible, summary:focus-visible, [tabindex]:focus-v
   .hero-details .button { min-width: 185px; font-size: 12px; }
   .hero-details .venue-line svg, .event-date svg { width: 19px; height: 19px; }
 }
+
+/* Muted monochrome endorsements on the existing Oxford blue band.
+   Screen blending removes black backgrounds after the display-only filters. */
+.partner-row { isolation: isolate; background: var(--blue); }
+.partner { min-height: 110px; }
+.partner img.partner-logo {
+  display: block;
+  width: 220px;
+  max-width: calc(100% - 48px);
+  height: 80px;
+  object-fit: contain;
+  opacity: .72;
+  filter: grayscale(1) brightness(0) invert(1);
+  mix-blend-mode: screen;
+}
+.partner img.logo-oxford { filter: grayscale(1) contrast(4); }
+.partner img.logo-sofair { filter: grayscale(1) contrast(4) invert(1); }
+@media (max-width: 640px) {
+  .partner { min-height: 82px; }
+  .partner img.partner-logo { max-width: calc(100% - 24px); height: 60px; }
+}

@@ -19,4 +19,4 @@ Run `python3 scripts/build.py`. The generated `dist/` directory is ready for sta
 - `app.js`: both days' provisional programme, session details, tabs and dialogs.
 - `assets/`: photography and speaker placeholder; see `assets/SOURCES.md` for image credits.
 
-Speakers, contact details, registration and submission links remain to be confirmed. Friday intentionally mirrors Thursday until the programme is finalized. All four endorsers currently use text identifiers pending supplied official logo artwork.
+Speakers, contact details, registration and submission links remain to be confirmed. Friday intentionally mirrors Thursday until the programme is finalized. All four endorsers use supplied logo artwork, displayed with a muted monochrome CSS treatment.

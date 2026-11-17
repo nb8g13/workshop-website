@@ -10,4 +10,13 @@ Photography is used for this workshop draft. Source credit does not establish a 
 - `drinks.jpg`: illustrative reception, [Unsplash image](https://images.unsplash.com/photo-1511795409834-ef04bbd61622).
 - `speaker.svg`: original neutral silhouette placeholder; replace with the speaker's photograph when announced.
 
-Endorsers are represented with text pending official logo files. Brand references: [Oxford brand guidelines](https://www.ox.ac.uk/about/the-university/brand/guidelines). Fonts: Roboto and Noto Serif via Google Fonts.
+Endorser artwork supplied or explicitly selected by the organiser:
+
+- `oxford-logo.jpg`: supplied `rectangle CMYK.jpg`; original file retained unchanged.
+- `bold-logo.svg`: https://bold-lab.ai/bold_full_vector_logo.svg
+- `sofair-logo.webp`: https://www.sofair.uk/__l5e/assets-v1/6f698c03-b142-4a3a-bcec-548458b1c218/sofair-logo-plain.png (the server delivers WebP despite the URL suffix).
+- `aisi-logo.svg`: https://cdn.prod.website-files.com/663bd486c5e4c81588db7a1d/663bd707cb0214d8b72951b5_5a103bfcb506b52b4e099f3dc675c649_AISI%20Logo%20Colour%20Dark.svg
+
+Original logo files are preserved. CSS applies the organiser-requested muted monochrome appearance without altering the source artwork.
+
+ Brand references: [Oxford brand guidelines](https://www.ox.ac.uk/about/the-university/brand/guidelines). Fonts: Roboto and Noto Serif via Google Fonts.
