@@ -12,7 +12,7 @@ with sync_playwright() as p:
     assert page.goto("http://127.0.0.1:8000").status == 200
     page.locator(".session").last.wait_for()
     assert page.locator(".session").count() == 12
-    assert page.locator(".session.has-details .session-title").all_text_contents() == ["Plenerary Talk: Speaker TBA", "Invited Talk 1", "Invited Talk 2", "Plenerary Talk: Speaker TBA", "Panel"]
+    assert page.locator(".session.has-details .session-title").all_text_contents() == ["Plenary Talk: Speaker TBA", "Invited Talk 1", "Invited Talk 2", "Plenary Talk: Speaker TBA", "Panel"]
     assert page.locator("article.session").count() == 12
     assert page.locator("#schedule details, #schedule summary, #schedule .session-chevron").count() == 0
     assert page.locator(".session-body:visible").count() == 5
@@ -23,7 +23,7 @@ with sync_playwright() as p:
     assert page.locator("#schedule").get_attribute("aria-labelledby") == "friday-tab"
     assert page.locator("#schedule time").first.get_attribute("datetime").startswith("2027-04-09")
     assert page.locator(".session").count() == 12
-    assert page.locator(".session.has-details .session-title").all_text_contents() == ["Plenerary Talk: Speaker TBA", "Invited Talk 1", "Invited Talk 2", "Plenerary Talk: Speaker TBA", "Panel"]
+    assert page.locator(".session.has-details .session-title").all_text_contents() == ["Plenary Talk: Speaker TBA", "Invited Talk 1", "Invited Talk 2", "Plenary Talk: Speaker TBA", "Panel"]
     assert page.locator("article.session").count() == 12
     assert page.locator("#schedule details, #schedule summary, #schedule .session-chevron").count() == 0
     assert page.locator(".session-body:visible").count() == 5
