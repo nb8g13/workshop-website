@@ -15,7 +15,7 @@ with sync_playwright() as p:
     assert page.locator(".session-time").all_text_contents() == ["09:00", "09:30", "09:45", "10:45", "11:15", "11:45", "12:15", "13:45", "14:45", "15:45", "19:00", "20:00"]
     page.get_by_role("tab", name="Friday").click()
     assert page.locator("#schedule").get_attribute("aria-labelledby") == "friday-tab"
-    assert page.locator("time").first.get_attribute("datetime").startswith("2027-04-09")
+    assert page.locator("#schedule time").first.get_attribute("datetime").startswith("2027-04-09")
     assert page.locator(".session").count() == 12
     page.get_by_role("tab", name="Friday").press("ArrowLeft")
     assert page.get_by_role("tab", name="Thursday").get_attribute("aria-selected") == "true"
