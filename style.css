@@ -3,3 +3,30 @@
 .oxford-text{font:17px/1.25 var(--serif);text-align:center}.oxford-text strong{font-size:29px;font-weight:500;letter-spacing:.6px}
 
 .site-header a:focus-visible{outline-color:#fff}
+
+/* Oxford blue theme shared by every page section. */
+:root {
+  --paper: #002147;
+  --shell: #002147;
+  --line: #ffffff4d;
+  --muted: #cad7e5;
+}
+body, button { color: #fff; }
+.site-header { border-bottom-color: var(--line); }
+.small-line, .provisional > span { background: #fff; }
+.button { border-color: #fff; }
+.primary { background: #fff; color: var(--blue); }
+.primary:hover { background: #e4f0ef; }
+.secondary { color: #fff; }
+.secondary:hover { background: transparent; text-decoration: underline; }
+.partner { border-color: var(--line); }
+.day-tabs button[aria-selected=true] { border-bottom-color: #fff; }
+.session { background: var(--blue); }
+.session summary:hover { background: var(--blue); }
+.session summary:hover .session-title { text-decoration: underline; text-underline-offset: 4px; }
+.session-body .detail-label { color: #fff; }
+.text-link { border-bottom-color: #fff; }
+dialog { background: var(--blue); color: #fff; border: 1px solid var(--line); }
+.close-dialog { color: #fff; }
+button:focus-visible, a:focus-visible, summary:focus-visible, [tabindex]:focus-visible { outline-color: #fff; }
+.skip { background: var(--blue); color: #fff; }
