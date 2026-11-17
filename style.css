@@ -191,3 +191,15 @@ button:focus-visible, a:focus-visible, summary:focus-visible, [tabindex]:focus-v
   .programme .session summary { grid-template-columns: 56px 46px minmax(0, 1fr) 10px; gap: 9px; padding-right: 10px; }
   .programme .session-image { width: 56px; }
 }
+
+/* Centred day choices with a text underline for the active day. */
+.programme-toolbar { justify-content: center; border-bottom: 0; }
+.day-tabs { justify-content: center; gap: 32px; }
+.programme .day-tabs button { border-bottom: 0; padding: 12px 16px; background: transparent; }
+.programme .day-tabs button[aria-selected=true] {
+  background: transparent;
+  border-bottom: 0;
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 7px;
+}
