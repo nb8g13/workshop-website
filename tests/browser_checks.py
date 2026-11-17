@@ -16,7 +16,9 @@ with sync_playwright() as p:
     assert page.locator("article.session").count() == 12
     assert page.locator("#schedule details, #schedule summary, #schedule .session-chevron").count() == 0
     assert page.locator(".session-body:visible").count() == 7
-    assert page.locator("#schedule img").count() == 6
+    assert page.locator("#schedule img").count() == 10
+    assert page.locator(".panel-portraits img").count() == 4
+    assert page.locator(".panel-details > p").inner_text() == "We are in the process of finalising panelists, who will be announced closer to the start of the workshop."
     assert page.locator(".speaker-details:not(.venue-details) p").all_text_contents() == ["We are in the process of finalising speakers, who will be announced closer to the workshop start date."] * 4
     assert page.locator(".session-meta").count() == 0
     assert page.locator(".session-time").all_text_contents() == ["09:00", "09:30", "09:45", "10:45", "11:15", "11:45", "12:15", "13:45", "14:45", "15:45", "19:00", "20:00"]

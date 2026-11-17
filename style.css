@@ -233,3 +233,14 @@ summary.session-summary { cursor: pointer; }
 @media (max-width: 640px) {
   .venue-photo { width: 88px; height: 88px; }
 }
+
+/* Four equally spaced panellist portraits beneath the panel introduction. */
+.panel-details > p { font-size: 16px; line-height: 1.7; }
+.panel-portraits { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; justify-items: center; margin-top: 24px; }
+.panel-portraits > div { width: min(120px, 100%); }
+.panel-portraits img { display: block; width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; }
+@media (max-width: 640px) {
+  .programme .panel-details { margin-left: 0; }
+  .panel-details > p { font-size: 14px; }
+  .panel-portraits { gap: 12px; margin-top: 20px; }
+}
