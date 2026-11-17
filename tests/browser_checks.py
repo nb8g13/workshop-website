@@ -1,0 +1,44 @@
+"""Browser checks for the programme and responsive homepage.
+
+Run with a local server at http://127.0.0.1:8000 and Playwright installed.
+"""
+from playwright.sync_api import sync_playwright
+
+with sync_playwright() as p:
+    browser = p.chromium.launch()
+    page = browser.new_page(viewport={"width": 1440, "height": 1000}, device_scale_factor=1)
+    errors = []
+    page.on("pageerror", lambda error: errors.append(str(error)))
+    assert page.goto("http://127.0.0.1:8000").status == 200
+    page.locator(".session").last.wait_for()
+    assert page.locator(".session").count() == 12
+    assert page.locator(".session-time").all_text_contents() == ["09:00", "09:30", "09:45", "10:45", "11:15", "11:45", "12:15", "13:45", "14:45", "15:45", "19:00", "20:00"]
+    page.get_by_role("tab", name="Friday").click()
+    assert page.locator("#schedule").get_attribute("aria-labelledby") == "friday-tab"
+    assert page.locator("time").first.get_attribute("datetime").startswith("2027-04-09")
+    assert page.locator(".session").count() == 12
+    page.get_by_role("tab", name="Friday").press("ArrowLeft")
+    assert page.get_by_role("tab", name="Thursday").get_attribute("aria-selected") == "true"
+    page.locator(".session summary").nth(2).click()
+    assert page.locator(".session").nth(2).get_attribute("open") is not None
+    assert page.locator(".session-body").nth(2).is_visible()
+    page.locator(".session summary").nth(2).click()
+    for name in ("Register your interest", "Call for contributions"):
+        page.get_by_role("button", name=name).click()
+        assert page.get_by_role("dialog").is_visible()
+        page.keyboard.press("Escape")
+        assert not page.get_by_role("dialog").is_visible()
+    page.evaluate("document.querySelectorAll('img').forEach(img => img.loading='eager')")
+    page.wait_for_function("Array.from(document.images).every(img => img.complete)")
+    broken = page.evaluate("Array.from(document.images).filter(img=>!img.naturalWidth).map(img=>img.src)")
+    page.evaluate("document.activeElement.blur()")
+    page.screenshot(path="/private/tmp/oxsas-desktop.png", full_page=True)
+    for width in (390, 320, 768):
+        page.set_viewport_size({"width": width, "height": 844})
+        assert page.evaluate("document.documentElement.scrollWidth <= window.innerWidth"), f"Overflow at {width}px"
+    page.set_viewport_size({"width":390,"height":844})
+    page.screenshot(path="/private/tmp/oxsas-mobile.png", full_page=True)
+    assert not broken, broken
+    assert not errors, errors
+    browser.close()
+    print("PASS: 12 sessions per day, dates, keyboard tabs, accordions, dialogs, image loading, and responsive layouts")

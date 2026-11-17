@@ -1,0 +1,13 @@
+# Image sources
+
+Photography is used for this workshop draft. Source credit does not establish a reuse licence; confirm final photography arrangements with the image owners before a public launch.
+
+- `venue.jpg`: Sultan Nazrin Shah Centre, via [Archinect / Bustler's feature on Níall McLaughlin Architects](https://bustler.net/news/6746/closer-look-niall-mclaughlin-architects-elegant-sultan-nazrin-shah-centre-in-oxford), [image](https://archinect.gumlet.io/uploads/y4/y4h62s3do32ifkwe.jpg?auto=compress&fit=crop&w=1500).
+- `dinner.jpg`: Worcester College hall, photographed in 2015, from [Treasures of Worcester College, “The Many Lives of Worcester College Hall”](https://worcestercollegelibrary.wordpress.com/2018/04/20/the-many-lives-of-worcester-college-hall/), [image](https://worcestercollegelibrary.wordpress.com/wp-content/uploads/2018/04/27-hall-in-2015.jpg).
+- `posters.jpg`: illustrative research poster session, [Controlled Release Society 2025 meeting](https://www.controlledreleasesociety.org/events/crs-2025-annual-meeting-and-exposition-0), [image](https://www.controlledreleasesociety.org/sites/default/files/inline-images/CRS%202025%20Photo%20Album%20%233.jpg). This is not an OxSAS event photograph.
+- `coffee.jpg`: illustrative refreshments, [Unsplash image](https://images.unsplash.com/photo-1495474472287-4d71bcdd2085).
+- `lunch.jpg`: illustrative lunch, [Unsplash image](https://images.unsplash.com/photo-1547592180-85f173990554).
+- `drinks.jpg`: illustrative reception, [Unsplash image](https://images.unsplash.com/photo-1511795409834-ef04bbd61622).
+- `speaker.svg`: original neutral silhouette placeholder; replace with the speaker's photograph when announced.
+
+Endorsers are represented with text pending official logo files. Brand references: [Oxford brand guidelines](https://www.ox.ac.uk/about/the-university/brand/guidelines). Fonts: Roboto and Noto Serif via Google Fonts.
