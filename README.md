@@ -19,6 +19,6 @@ Run `python3 scripts/build.py`. The generated `dist/` directory is ready for sta
 - `app.js`: both days' provisional programme, session details, tabs and dialogs.
 - `assets/`: photography and speaker placeholder; see `assets/SOURCES.md` for image credits.
 
-Speakers, contact details, registration and submission links remain to be confirmed. Friday intentionally mirrors Thursday until the programme is finalized. All four endorsers use supplied logo artwork, displayed in their original colours on an Oxford shell grey endorsement band.
+Speakers, contact details, registration and submission links remain to be confirmed. Thursday and Friday have separate schedules; Friday finishes with closing remarks at 16:10. All four endorsers use supplied logo artwork, displayed in their original colours on an Oxford shell grey endorsement band.
 
 The schedule is a standalone Oxford peach (#E08D79) section, with navy text and underline separators.
