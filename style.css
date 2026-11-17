@@ -13,24 +13,6 @@
 }
 body, button { color: #fff; }
 .site-header { border-bottom: 0; }
-.header-inner { position: relative; }
-.header-inner::after {
-  content: '';
-  position: absolute;
-  bottom: -1px;
-  left: -40px;
-  width: calc(100% + 80px);
-  height: 2px;
-  background: #fff;
-  clip-path: polygon(0 30%, 4% 0, 96% 0, 100% 30%, 100% 70%, 96% 100%, 4% 100%, 0 70%);
-  pointer-events: none;
-}
-@media (min-width: 641px) and (max-width: 1000px) {
-  .header-inner::after { left: -20px; width: calc(100% + 40px); }
-}
-@media (max-width: 640px) {
-  .header-inner::after { left: -12px; width: calc(100% + 24px); }
-}
 .small-line, .provisional > span { background: #fff; }
 .button { border-color: #fff; }
 .primary { background: #fff; color: var(--blue); }
@@ -48,3 +30,32 @@ dialog { background: var(--blue); color: #fff; border: 1px solid var(--line); }
 .close-dialog { color: #fff; }
 button:focus-visible, a:focus-visible, summary:focus-visible, [tabindex]:focus-visible { outline-color: #fff; }
 .skip { background: var(--blue); color: #fff; }
+
+/* Venue backdrop with a centred, translucent information panel. */
+.hero {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 740px;
+  padding: 64px 28px;
+  background: var(--blue) url('assets/venue.jpg') center 65% / cover no-repeat;
+}
+.hero-copy {
+  width: min(700px, 100%);
+  padding: 44px 48px;
+  background: rgba(0, 33, 71, .88);
+  text-align: center;
+}
+.hero .eyebrow, .hero .venue-line, .hero-actions { justify-content: center; }
+.hero .intro { margin: 24px auto; max-width: 490px; }
+.hero .venue-line { margin: 25px 0 30px; }
+.hero-actions { flex-direction: row; align-items: stretch; flex-wrap: wrap; }
+@media (max-width: 640px) {
+  .hero { min-height: 0; padding: 32px 20px; }
+  .hero-copy { padding: 30px 20px; }
+  .hero h1 { font-size: clamp(27px, 7.3vw, 36px); }
+  .hero .eyebrow { font-size: 10px; letter-spacing: 1.4px; gap: 8px; }
+  .hero .intro { font-size: 14px; }
+  .hero .venue-line { font-size: 11px; }
+  .hero-actions { gap: 10px; }
+}

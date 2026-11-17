@@ -9,6 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Noto+Serif:wght@400;500;600&family=Roboto:wght@400;450;500;600;700&display=swap" rel="stylesheet">
+  <link rel="preload" as="image" href="assets/venue.jpg">
   <link rel="stylesheet" href="style.css">
   <script src="app.js" defer></script>
 </head>
@@ -22,7 +23,7 @@
     </div>
   </header>
   <main id="main">
-    <section class="hero container" aria-labelledby="event-title">
+    <section class="hero" aria-labelledby="event-title">
       <div class="hero-copy">
         <p class="eyebrow"><span class="small-line"></span> Oxford · 8–9 April 2027</p>
         <h1 id="event-title">Oxford Workshop on<br>Agent Safety,<br>Alignment <span class="amp">&amp;</span> Security</h1>
@@ -30,7 +31,6 @@
         <p class="venue-line"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M19 10c0 5-7 11-7 11S5 15 5 10a7 7 0 1 1 14 0Z"/><circle cx="12" cy="10" r="2.4"/></svg><span>Sultan Nazrin Shah Centre<br><span class="muted">Worcester College, University of Oxford</span></span></p>
         <div class="hero-actions"><button class="button primary" data-dialog="registration">Register your interest <span aria-hidden="true">↗</span></button><button class="button secondary" data-dialog="contributions">Call for contributions <span aria-hidden="true">↗</span></button></div>
       </div>
-      <figure class="hero-figure"><img src="assets/venue.jpg" alt="The limestone façade of the Sultan Nazrin Shah Centre at Worcester College" fetchpriority="high"><figcaption><span>Sultan Nazrin Shah Centre</span><span>Oxford, UK</span></figcaption><div class="image-label" aria-hidden="true">A meeting of minds.<br>A shared challenge.</div></figure>
     </section>
     <section class="endorsements" aria-label="Event endorsements"><div class="container"><p class="eyebrow">Endorsed by</p><div class="partner-row"><div class="partner oxford-partner"><span class="oxford-text">University of<br><strong>Oxford</strong></span></div><div class="partner"><span class="partner-name bold-name">BOLD<span class="partner-suffix">LAB</span></span></div><div class="partner"><span class="partner-name sofair-name">SOFAIR<span class="partner-suffix">LAB</span></span></div><div class="partner"><span class="partner-name aisi-name">AISI</span><span class="partner-caption">AI Security Institute</span></div></div></div></section>
     <section class="programme container" id="programme" aria-labelledby="programme-title">
