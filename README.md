@@ -21,4 +21,4 @@ Run `python3 scripts/build.py`. The generated `dist/` directory is ready for sta
 
 Speakers, contact details, registration and submission links remain to be confirmed. Friday intentionally mirrors Thursday until the programme is finalized. All four endorsers use supplied logo artwork, displayed in their original colours on an Oxford shell grey endorsement band.
 
-The schedule is a standalone Oxford peach (#E08D79) section, with navy text and underline separators.
+The schedule is a standalone Oxford ocean grey (#789E9E) section, with navy text and underline separators.

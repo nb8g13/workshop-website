@@ -162,14 +162,14 @@ button:focus-visible, a:focus-visible, summary:focus-visible, [tabindex]:focus-v
 /* Oxford lilac distinguishes attendance applications from paper submissions. */
 .invitation-section { background: #d1bdd5; }
 
-/* Standalone schedule section in Oxford peach. */
+/* Standalone schedule section in Oxford ocean grey. */
 .programme-background {
   padding: 0;
-  background: #e08d79;
+  background: #789e9e;
 }
 .programme {
   --line: #00214740;
-  --muted: #4c5965;
+  --muted: #002147;
   --shell: #0021470a;
   background: transparent;
   color: var(--blue);
