@@ -59,3 +59,20 @@ button:focus-visible, a:focus-visible, summary:focus-visible, [tabindex]:focus-v
   .hero .venue-line { font-size: 11px; }
   .hero-actions { gap: 10px; }
 }
+
+/* One continuous venue photograph behind the navigation and introduction. */
+.site-header {
+  position: absolute;
+  inset: 0 0 auto;
+  z-index: 2;
+  background: rgba(0, 33, 71, .82);
+  border-top: 0;
+  padding-top: 5px;
+}
+.hero {
+  min-height: 855px;
+  padding-top: 179px;
+}
+@media (max-width: 640px) {
+  .hero { min-height: 0; padding-top: 123px; }
+}
