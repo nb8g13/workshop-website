@@ -12,17 +12,23 @@ with sync_playwright() as p:
     assert page.goto("http://127.0.0.1:8000").status == 200
     page.locator(".session").last.wait_for()
     assert page.locator(".session").count() == 12
+    assert page.locator("details.session .session-title").all_text_contents() == ["Keynote 1", "Invited Talk 1", "Invited Talk 2", "Keynote 2", "Panel"]
+    assert page.locator("article.session").count() == 7
+    assert page.locator(".session-meta").count() == 0
     assert page.locator(".session-time").all_text_contents() == ["09:00", "09:30", "09:45", "10:45", "11:15", "11:45", "12:15", "13:45", "14:45", "15:45", "19:00", "20:00"]
     page.get_by_role("tab", name="Friday").click()
     assert page.locator("#schedule").get_attribute("aria-labelledby") == "friday-tab"
     assert page.locator("#schedule time").first.get_attribute("datetime").startswith("2027-04-09")
     assert page.locator(".session").count() == 12
+    assert page.locator("details.session .session-title").all_text_contents() == ["Keynote 1", "Invited Talk 1", "Invited Talk 2", "Keynote 2", "Panel"]
+    assert page.locator("article.session").count() == 7
+    assert page.locator(".session-meta").count() == 0
     page.get_by_role("tab", name="Friday").press("ArrowLeft")
     assert page.get_by_role("tab", name="Thursday").get_attribute("aria-selected") == "true"
-    page.locator(".session summary").nth(2).click()
+    page.locator(".session").nth(2).locator("summary").click()
     assert page.locator(".session").nth(2).get_attribute("open") is not None
-    assert page.locator(".session-body").nth(2).is_visible()
-    page.locator(".session summary").nth(2).click()
+    assert page.locator(".session").nth(2).locator(".session-body").is_visible()
+    page.locator(".session").nth(2).locator("summary").click()
     for name in ("Register your interest", "Call for contributions", "Call for Papers", "Apply for an Invite"):
         page.get_by_role("button", name=name).click()
         assert page.get_by_role("dialog").is_visible()
