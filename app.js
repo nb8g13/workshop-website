@@ -10,7 +10,7 @@ const sessions = [
   {time:'14:45',title:'Poster Session',detail:'Explore research contributions and discuss ideas with their authors. Poster and submission details will follow.'},
   {time:'15:45',title:'Panel',hasDetails:true,detail:'A panel discussion on agent safety, alignment and security. The topic, chair and panellists will be announced here.'},
   {time:'19:00',title:'Drinks Reception',detail:'Continue the day’s conversations over drinks. Reception location and arrangements to be confirmed.'},
-  {time:'20:00',title:'Dinner',detail:'Workshop dinner at Worcester College. Booking arrangements and dietary information will follow.'}
+  {time:'20:00',title:'Dinner',hasDetails:true,dinner:true,detail:'A private dinner will be hosted in the Worcester College dining hall on Thursday evening for all attendees that opt in. A three course meal will be served, including menu options accounting for dietary requirements. There is no dress code and we expect the dinner to last roughly an hour and a half.'}
 ];
 const tabs=[...document.querySelectorAll('[role="tab"]')];
 const schedule=document.querySelector('#schedule');
@@ -20,7 +20,7 @@ function selectDay(day,focus=false){
   const date=day===0?'2027-04-08':'2027-04-09';
   schedule.innerHTML=sessions.map(s=>{
     const content=`<time class="session-time" datetime="${date}T${s.time}:00+01:00">${s.time}</time><h3 class="session-title">${s.title}</h3>`;
-    const detail=s.speaker?`<div class="session-body speaker-details"><img class="speaker-portrait" src="assets/speaker.svg" alt="Placeholder portrait for a speaker to be announced" loading="lazy" width="120" height="120"><p>${s.detail}</p></div>`:s.hasDetails?`<div class="session-body"><p class="detail-label">Session details</p><p>${s.detail}</p></div>`:'';
+    const detail=s.dinner?`<div class="session-body speaker-details dinner-details"><img class="dinner-photo" src="assets/dinner-hall.jpg" alt="Worcester College dining hall set for a formal meal" loading="lazy" width="180" height="120"><p>${s.detail}</p></div>`:s.speaker?`<div class="session-body speaker-details"><img class="speaker-portrait" src="assets/speaker.svg" alt="Placeholder portrait for a speaker to be announced" loading="lazy" width="120" height="120"><p>${s.detail}</p></div>`:s.hasDetails?`<div class="session-body"><p class="detail-label">Session details</p><p>${s.detail}</p></div>`:'';
     return `<article class="session${s.hasDetails?' has-details':''}"><div class="session-summary">${content}</div>${detail}</article>`;
   }).join('');
   if(focus)tabs[day].focus();

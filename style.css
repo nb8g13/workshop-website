@@ -226,3 +226,10 @@ summary.session-summary { cursor: pointer; }
   .speaker-details p { font-size: 14px; }
   .speaker-portrait { width: 88px; height: 88px; }
 }
+
+/* Dining hall photograph cropped to the dinner description layout. */
+.dinner-details { grid-template-columns: 180px minmax(0, 1fr); }
+.dinner-photo { display: block; width: 180px; height: 120px; object-fit: cover; object-position: center; }
+@media (max-width: 640px) {
+  .dinner-photo { width: 88px; height: 88px; }
+}
