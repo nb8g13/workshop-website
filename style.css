@@ -18,15 +18,18 @@ body, button { color: #fff; }
   content: '';
   position: absolute;
   bottom: -1px;
-  left: -24px;
-  width: calc(100% + 48px);
+  left: -40px;
+  width: calc(100% + 80px);
   height: 2px;
   background: #fff;
-  clip-path: polygon(0 50%, 5% 0, 95% 0, 100% 50%, 95% 100%, 5% 100%);
+  clip-path: polygon(0 30%, 4% 0, 96% 0, 100% 30%, 100% 70%, 96% 100%, 4% 100%, 0 70%);
   pointer-events: none;
 }
+@media (min-width: 641px) and (max-width: 1000px) {
+  .header-inner::after { left: -20px; width: calc(100% + 40px); }
+}
 @media (max-width: 640px) {
-  .header-inner::after { left: -8px; width: calc(100% + 16px); }
+  .header-inner::after { left: -12px; width: calc(100% + 24px); }
 }
 .small-line, .provisional > span { background: #fff; }
 .button { border-color: #fff; }
