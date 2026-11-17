@@ -244,3 +244,13 @@ summary.session-summary { cursor: pointer; }
   .panel-details > p { font-size: 14px; }
   .panel-portraits { gap: 12px; margin-top: 20px; }
 }
+
+/* Larger location and date in the opening information panel. */
+.hero-details .venue-line, .hero-details .event-date { font-size: 18px; line-height: 1.6; gap: 14px; }
+.hero-details .venue-line { margin-bottom: 24px; }
+.hero-details .event-date { margin-bottom: 0; }
+.hero-details .venue-line svg, .hero-details .event-date svg { width: 24px; height: 24px; margin-top: 2px; }
+@media (max-width: 640px) {
+  .hero-details .venue-line, .hero-details .event-date { font-size: 16px; gap: 12px; }
+  .hero-details .venue-line svg, .hero-details .event-date svg { width: 22px; height: 22px; margin-top: 1px; }
+}

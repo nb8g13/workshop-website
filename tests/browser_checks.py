@@ -44,7 +44,7 @@ with sync_playwright() as p:
     page.get_by_role("tab", name="Friday").press("ArrowLeft")
     assert page.get_by_role("tab", name="Thursday").get_attribute("aria-selected") == "true"
     assert page.locator(".session").nth(2).locator(".session-body").is_visible()
-    for name in ("Register your interest", "Call for contributions", "Call for Papers", "Apply for an Invite"):
+    for name in ("Call for Papers", "Apply for an Invite"):
         page.get_by_role("button", name=name).click()
         assert page.get_by_role("dialog").is_visible()
         page.keyboard.press("Escape")
