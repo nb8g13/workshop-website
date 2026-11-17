@@ -12,7 +12,22 @@
   --muted: #cad7e5;
 }
 body, button { color: #fff; }
-.site-header { border-bottom-color: var(--line); }
+.site-header { border-bottom: 0; }
+.header-inner { position: relative; }
+.header-inner::after {
+  content: '';
+  position: absolute;
+  bottom: -1px;
+  left: -24px;
+  width: calc(100% + 48px);
+  height: 2px;
+  background: #fff;
+  clip-path: polygon(0 50%, 5% 0, 95% 0, 100% 50%, 95% 100%, 5% 100%);
+  pointer-events: none;
+}
+@media (max-width: 640px) {
+  .header-inner::after { left: -8px; width: calc(100% + 16px); }
+}
 .small-line, .provisional > span { background: #fff; }
 .button { border-color: #fff; }
 .primary { background: #fff; color: var(--blue); }
