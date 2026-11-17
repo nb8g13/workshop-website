@@ -20,3 +20,5 @@ Run `python3 scripts/build.py`. The generated `dist/` directory is ready for sta
 - `assets/`: photography and speaker placeholder; see `assets/SOURCES.md` for image credits.
 
 Speakers, contact details, registration and submission links remain to be confirmed. Friday intentionally mirrors Thursday until the programme is finalized. All four endorsers use supplied logo artwork, displayed in their original colours on an Oxford shell grey endorsement band.
+
+The schedule is a standalone Oxford off white (#F2F0F0) section, with navy text and underline separators.
