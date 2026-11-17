@@ -216,3 +216,13 @@ summary.session-summary { cursor: pointer; }
   .programme .session-summary { grid-template-columns: 54px minmax(0, 1fr); gap: 12px; padding: 18px 0; min-height: 76px; }
   .programme .session-body { margin-left: 66px; padding-bottom: 20px; }
 }
+
+/* Speaker description alongside a portrait on the right. */
+.speaker-details { display: grid; grid-template-columns: minmax(0, 1fr) 120px; gap: 32px; align-items: center; }
+.speaker-details p { max-width: 680px; font-size: 16px; line-height: 1.7; }
+.speaker-portrait { display: block; width: 120px; height: 120px; object-fit: cover; }
+@media (max-width: 640px) {
+  .programme .speaker-details { margin-left: 0; grid-template-columns: minmax(0, 1fr) 88px; gap: 16px; align-items: start; }
+  .speaker-details p { font-size: 14px; }
+  .speaker-portrait { width: 88px; height: 88px; }
+}
