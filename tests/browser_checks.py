@@ -14,6 +14,7 @@ with sync_playwright() as p:
     assert page.locator(".session").count() == 12
     assert page.locator("details.session .session-title").all_text_contents() == ["Keynote 1", "Invited Talk 1", "Invited Talk 2", "Keynote 2", "Panel"]
     assert page.locator("article.session").count() == 7
+    assert page.locator("#schedule img").count() == 0
     assert page.locator(".session-meta").count() == 0
     assert page.locator(".session-time").all_text_contents() == ["09:00", "09:30", "09:45", "10:45", "11:15", "11:45", "12:15", "13:45", "14:45", "15:45", "19:00", "20:00"]
     page.get_by_role("tab", name="Friday").click()
@@ -22,6 +23,7 @@ with sync_playwright() as p:
     assert page.locator(".session").count() == 12
     assert page.locator("details.session .session-title").all_text_contents() == ["Keynote 1", "Invited Talk 1", "Invited Talk 2", "Keynote 2", "Panel"]
     assert page.locator("article.session").count() == 7
+    assert page.locator("#schedule img").count() == 0
     assert page.locator(".session-meta").count() == 0
     page.get_by_role("tab", name="Friday").press("ArrowLeft")
     assert page.get_by_role("tab", name="Thursday").get_attribute("aria-selected") == "true"
