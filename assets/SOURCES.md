@@ -26,3 +26,5 @@ Original logo files are preserved. Logos are displayed in their original colours
 - `dinner-hall.jpg`: [Worcester College dining hall photograph](https://www.worc.ox.ac.uk/wp-content/uploads/2023/12/27-hall-in-2015.jpg), selected by the organiser. Displayed with a responsive CSS crop; original image retained.
 
 - `reception-foyer.jpg`: [Sultan Nazrin Shah Centre foyer, Price & Myers](https://www.pricemyers.com/img/project_content_image1/444/2_980x750.jpg), selected by the organiser. Displayed with a responsive CSS crop; original image retained.
+
+- `venue-exterior.jpg`: [Sultan Nazrin Shah Centre exterior, Worcester College](https://www.worc.ox.ac.uk/wp-content/uploads/2023/11/External-2.jpg), selected by the organiser for the opening section and navigation backdrop.
