@@ -121,9 +121,11 @@ button:focus-visible, a:focus-visible, summary:focus-visible, [tabindex]:focus-v
   .hero-details .venue-line svg, .event-date svg { width: 19px; height: 19px; }
 }
 
-/* Muted monochrome endorsements on the existing Oxford blue band.
-   Screen blending removes black backgrounds after the display-only filters. */
-.partner-row { isolation: isolate; background: var(--blue); }
+/* Oxford shell grey neutral band with the supplied full-colour artwork. */
+.endorsements { background: #f1eee9; color: var(--blue); }
+.endorsements .eyebrow { color: #61615f; }
+.endorsements .partner { border-color: #d9d8d6; }
+.partner-row { background: transparent; }
 .partner { min-height: 110px; }
 .partner img.partner-logo {
   display: block;
@@ -131,12 +133,11 @@ button:focus-visible, a:focus-visible, summary:focus-visible, [tabindex]:focus-v
   max-width: calc(100% - 48px);
   height: 80px;
   object-fit: contain;
-  opacity: .72;
-  filter: grayscale(1) brightness(0) invert(1);
-  mix-blend-mode: screen;
+  opacity: 1;
+  filter: none;
+  mix-blend-mode: normal;
 }
-.partner img.logo-oxford { filter: grayscale(1) contrast(4); }
-.partner img.logo-sofair { filter: grayscale(1) contrast(4) invert(1); }
+.partner img.logo-bold { background: var(--blue); padding: 10px 12px; }
 @media (max-width: 640px) {
   .partner { min-height: 82px; }
   .partner img.partner-logo { max-width: calc(100% - 24px); height: 60px; }

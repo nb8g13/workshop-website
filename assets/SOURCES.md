@@ -17,6 +17,6 @@ Endorser artwork supplied or explicitly selected by the organiser:
 - `sofair-logo.webp`: https://www.sofair.uk/__l5e/assets-v1/6f698c03-b142-4a3a-bcec-548458b1c218/sofair-logo-plain.png (the server delivers WebP despite the URL suffix).
 - `aisi-logo.svg`: https://cdn.prod.website-files.com/663bd486c5e4c81588db7a1d/663bd707cb0214d8b72951b5_5a103bfcb506b52b4e099f3dc675c649_AISI%20Logo%20Colour%20Dark.svg
 
-Original logo files are preserved. CSS applies the organiser-requested muted monochrome appearance without altering the source artwork.
+Original logo files are preserved. Logos are displayed in their original colours on an Oxford shell grey (#F1EEE9) band. The white BOLD artwork sits on an Oxford blue backing for contrast.
 
  Brand references: [Oxford brand guidelines](https://www.ox.ac.uk/about/the-university/brand/guidelines). Fonts: Roboto and Noto Serif via Google Fonts.
