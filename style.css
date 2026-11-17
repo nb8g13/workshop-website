@@ -161,3 +161,33 @@ button:focus-visible, a:focus-visible, summary:focus-visible, [tabindex]:focus-v
 
 /* Oxford lilac distinguishes attendance applications from paper submissions. */
 .invitation-section { background: #d1bdd5; }
+
+/* Auditorium photograph beneath a translucent Oxford cool grey programme. */
+.programme-background {
+  padding: 72px 0;
+  background: var(--blue) url('assets/auditorium.jpg') center / cover no-repeat;
+}
+.programme {
+  --line: #00214740;
+  --muted: #4c5965;
+  --shell: #0021470a;
+  background: rgba(228, 240, 239, .92);
+  color: var(--blue);
+  padding: 48px;
+}
+.programme button { color: var(--blue); }
+.programme .provisional > span { background: var(--blue); }
+.programme .day-tabs button[aria-selected=true] { border-bottom-color: var(--blue); }
+.programme .session { background: transparent; }
+.programme .session summary:hover { background: #00214708; }
+.programme .session-body .detail-label { color: var(--blue); }
+.programme button:focus-visible, .programme summary:focus-visible, .programme [tabindex]:focus-visible { outline-color: var(--blue); }
+@media (max-width: 800px) {
+  .programme { padding: 32px 24px; }
+}
+@media (max-width: 640px) {
+  .programme-background { padding: 32px 0; }
+  .programme { width: calc(100% - 24px); padding: 28px 16px; }
+  .programme .session summary { grid-template-columns: 56px 46px minmax(0, 1fr) 10px; gap: 9px; padding-right: 10px; }
+  .programme .session-image { width: 56px; }
+}

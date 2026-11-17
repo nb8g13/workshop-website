@@ -20,3 +20,5 @@ Endorser artwork supplied or explicitly selected by the organiser:
 Original logo files are preserved. Logos are displayed in their original colours on an Oxford shell grey (#F1EEE9) band.
 
  Brand references: [Oxford brand guidelines](https://www.ox.ac.uk/about/the-university/brand/guidelines). Fonts: Roboto and Noto Serif via Google Fonts.
+
+- `auditorium.jpg`: Sultan Nazrin Shah Centre auditorium, [Worcester College supplied photograph](https://www.worc.ox.ac.uk/wp-content/uploads/2023/11/Nazrin-Shah-Auditorium-1-2100x1400.jpg), selected by the organiser.
