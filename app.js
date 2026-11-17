@@ -1,14 +1,14 @@
 const sessions = [
   {time:'09:00',title:'Registration and Refreshments',detail:'Arrive, collect your badge and meet fellow attendees over refreshments.'},
   {time:'09:30',title:'Welcome',detail:'Welcome to OxSAS and an introduction to the workshop. Speaker to be announced.'},
-  {time:'09:45',title:'Keynote 1',expandable:true,detail:'Keynote speaker, talk title and abstract will be announced here.'},
+  {time:'09:45',title:'Keynote 1',hasDetails:true,detail:'Keynote speaker, talk title and abstract will be announced here.'},
   {time:'10:45',title:'Refreshments',detail:'A break for refreshments and conversation between sessions.'},
-  {time:'11:15',title:'Invited Talk 1',expandable:true,detail:'Invited speaker, talk title and abstract will be announced here.'},
-  {time:'11:45',title:'Invited Talk 2',expandable:true,detail:'Invited speaker, talk title and abstract will be announced here.'},
+  {time:'11:15',title:'Invited Talk 1',hasDetails:true,detail:'Invited speaker, talk title and abstract will be announced here.'},
+  {time:'11:45',title:'Invited Talk 2',hasDetails:true,detail:'Invited speaker, talk title and abstract will be announced here.'},
   {time:'12:15',title:'Lunch',detail:'Time for lunch and informal discussions with workshop participants.'},
-  {time:'13:45',title:'Keynote 2',expandable:true,detail:'Keynote speaker, talk title and abstract will be announced here.'},
+  {time:'13:45',title:'Keynote 2',hasDetails:true,detail:'Keynote speaker, talk title and abstract will be announced here.'},
   {time:'14:45',title:'Poster Session',detail:'Explore research contributions and discuss ideas with their authors. Poster and submission details will follow.'},
-  {time:'15:45',title:'Panel',expandable:true,detail:'A panel discussion on agent safety, alignment and security. The topic, chair and panellists will be announced here.'},
+  {time:'15:45',title:'Panel',hasDetails:true,detail:'A panel discussion on agent safety, alignment and security. The topic, chair and panellists will be announced here.'},
   {time:'19:00',title:'Drinks Reception',detail:'Continue the day’s conversations over drinks. Reception location and arrangements to be confirmed.'},
   {time:'20:00',title:'Dinner',detail:'Workshop dinner at Worcester College. Booking arrangements and dietary information will follow.'}
 ];
@@ -20,8 +20,8 @@ function selectDay(day,focus=false){
   const date=day===0?'2027-04-08':'2027-04-09';
   schedule.innerHTML=sessions.map(s=>{
     const content=`<time class="session-time" datetime="${date}T${s.time}:00+01:00">${s.time}</time><h3 class="session-title">${s.title}</h3>`;
-    if(!s.expandable)return `<article class="session"><div class="session-summary">${content}</div></article>`;
-    return `<details class="session"><summary class="session-summary">${content}<span class="session-chevron" aria-hidden="true">⌄</span></summary><div class="session-body"><p class="detail-label">Session details</p><p>${s.detail}</p></div></details>`;
+    const detail=s.hasDetails?`<div class="session-body"><p class="detail-label">Session details</p><p>${s.detail}</p></div>`:'';
+    return `<article class="session${s.hasDetails?' has-details':''}"><div class="session-summary">${content}</div>${detail}</article>`;
   }).join('');
   if(focus)tabs[day].focus();
 }
