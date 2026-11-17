@@ -28,3 +28,5 @@ Original logo files are preserved. Logos are displayed in their original colours
 - `reception-foyer.jpg`: [Sultan Nazrin Shah Centre foyer, Price & Myers](https://www.pricemyers.com/img/project_content_image1/444/2_980x750.jpg), selected by the organiser. Displayed with a responsive CSS crop; original image retained.
 
 - `venue-exterior.jpg`: [Sultan Nazrin Shah Centre exterior, Worcester College](https://www.worc.ox.ac.uk/wp-content/uploads/2023/11/External-2.jpg), selected by the organiser for the opening section and navigation backdrop.
+
+- `venue-architecture.jpg`: [Sultan Nazrin Shah Centre, New Oxford Architecture](https://newoxfordarchitecture.com/wp-content/uploads/2018/11/sultan-nazrin-shah-1.jpg), selected by the organiser for the current opening section and navigation backdrop.

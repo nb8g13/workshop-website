@@ -38,7 +38,7 @@ button:focus-visible, a:focus-visible, summary:focus-visible, [tabindex]:focus-v
   align-items: center;
   min-height: 740px;
   padding: 64px 28px;
-  background: var(--blue) url('assets/venue-exterior.jpg') center 60% / cover no-repeat;
+  background: var(--blue) url('assets/venue-architecture.jpg') center / cover no-repeat;
 }
 .hero-copy {
   width: min(960px, 100%);
