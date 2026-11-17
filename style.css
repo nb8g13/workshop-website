@@ -267,3 +267,8 @@ summary.session-summary { cursor: pointer; }
 /* Opening title spans the introduction and event details. */
 .hero-copy { row-gap: 24px; }
 .hero-title { grid-column: 1 / -1; font-size: clamp(28px, 3vw, 40px); }
+
+/* Balance the event details against the whole panel, including its title. */
+@media (min-width: 801px) {
+  .hero-details { transform: translateY(-32px); }
+}
