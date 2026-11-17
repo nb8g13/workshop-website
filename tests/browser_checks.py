@@ -12,24 +12,24 @@ with sync_playwright() as p:
     assert page.goto("http://127.0.0.1:8000").status == 200
     page.locator(".session").last.wait_for()
     assert page.locator(".session").count() == 12
-    assert page.locator(".session.has-details .session-title").all_text_contents() == ["Plenary Talk: Speaker TBA", "Invited Talk: Speaker TBA", "Invited Talk: Speaker TBA", "Plenary Talk: Speaker TBA", "Panel", "Dinner"]
+    assert page.locator(".session.has-details .session-title").all_text_contents() == ["Plenary Talk: Speaker TBA", "Invited Talk: Speaker TBA", "Invited Talk: Speaker TBA", "Plenary Talk: Speaker TBA", "Panel", "Drinks Reception", "Dinner"]
     assert page.locator("article.session").count() == 12
     assert page.locator("#schedule details, #schedule summary, #schedule .session-chevron").count() == 0
-    assert page.locator(".session-body:visible").count() == 6
-    assert page.locator("#schedule img").count() == 5
-    assert page.locator(".speaker-details:not(.dinner-details) p").all_text_contents() == ["We are in the process of finalising speakers, who will be announced closer to the workshop start date."] * 4
+    assert page.locator(".session-body:visible").count() == 7
+    assert page.locator("#schedule img").count() == 6
+    assert page.locator(".speaker-details:not(.venue-details) p").all_text_contents() == ["We are in the process of finalising speakers, who will be announced closer to the workshop start date."] * 4
     assert page.locator(".session-meta").count() == 0
     assert page.locator(".session-time").all_text_contents() == ["09:00", "09:30", "09:45", "10:45", "11:15", "11:45", "12:15", "13:45", "14:45", "15:45", "19:00", "20:00"]
     page.get_by_role("tab", name="Friday").click()
     assert page.locator("#schedule").get_attribute("aria-labelledby") == "friday-tab"
     assert page.locator("#schedule time").first.get_attribute("datetime").startswith("2027-04-09")
     assert page.locator(".session").count() == 12
-    assert page.locator(".session.has-details .session-title").all_text_contents() == ["Plenary Talk: Speaker TBA", "Invited Talk: Speaker TBA", "Invited Talk: Speaker TBA", "Plenary Talk: Speaker TBA", "Panel", "Dinner"]
+    assert page.locator(".session.has-details .session-title").all_text_contents() == ["Plenary Talk: Speaker TBA", "Invited Talk: Speaker TBA", "Invited Talk: Speaker TBA", "Plenary Talk: Speaker TBA", "Panel", "Drinks Reception", "Dinner"]
     assert page.locator("article.session").count() == 12
     assert page.locator("#schedule details, #schedule summary, #schedule .session-chevron").count() == 0
-    assert page.locator(".session-body:visible").count() == 6
-    assert page.locator("#schedule img").count() == 5
-    assert page.locator(".speaker-details:not(.dinner-details) p").all_text_contents() == ["We are in the process of finalising speakers, who will be announced closer to the workshop start date."] * 4
+    assert page.locator(".session-body:visible").count() == 7
+    assert page.locator("#schedule img").count() == 6
+    assert page.locator(".speaker-details:not(.venue-details) p").all_text_contents() == ["We are in the process of finalising speakers, who will be announced closer to the workshop start date."] * 4
     assert page.locator(".session-meta").count() == 0
     page.get_by_role("tab", name="Friday").press("ArrowLeft")
     assert page.get_by_role("tab", name="Thursday").get_attribute("aria-selected") == "true"
