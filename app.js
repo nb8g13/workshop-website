@@ -18,7 +18,6 @@ function selectDay(day,focus=false){
   tabs.forEach((tab,i)=>{tab.setAttribute('aria-selected',String(i===day));tab.tabIndex=i===day?0:-1;});
   schedule.setAttribute('aria-labelledby',tabs[day].id);
   const date=day===0?'2027-04-08':'2027-04-09';
-  document.querySelector('#day-note').textContent=day===0?'Thursday 8 April 2027 · Speakers and session details to be announced.':'Friday 9 April 2027 · Provisional: currently follows Thursday’s schedule.';
   schedule.innerHTML=sessions.map(s=>`<details class="session"><summary><img class="session-image" src="assets/${s.image}" alt="${s.alt}" loading="lazy"><time class="session-time" datetime="${date}T${s.time}:00+01:00">${s.time}</time><div><h3 class="session-title">${s.title}</h3><span class="session-meta">${s.type}</span></div><span class="session-chevron" aria-hidden="true">⌄</span></summary><div class="session-body"><p class="detail-label">Session details</p><p>${s.detail}</p></div></details>`).join('');
   if(focus)tabs[day].focus();
 }
