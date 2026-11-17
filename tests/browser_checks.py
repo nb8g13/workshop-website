@@ -23,7 +23,7 @@ with sync_playwright() as p:
     assert page.locator(".session").nth(2).get_attribute("open") is not None
     assert page.locator(".session-body").nth(2).is_visible()
     page.locator(".session summary").nth(2).click()
-    for name in ("Register your interest", "Call for contributions", "Call for paper"):
+    for name in ("Register your interest", "Call for contributions", "Call for Papers"):
         page.get_by_role("button", name=name).click()
         assert page.get_by_role("dialog").is_visible()
         page.keyboard.press("Escape")
