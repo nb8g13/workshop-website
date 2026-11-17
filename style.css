@@ -254,3 +254,14 @@ summary.session-summary { cursor: pointer; }
   .hero-details .venue-line, .hero-details .event-date { font-size: 16px; gap: 12px; }
   .hero-details .venue-line svg, .hero-details .event-date svg { width: 22px; height: 22px; margin-top: 1px; }
 }
+
+/* Main navigation with placeholders for the forthcoming pages. */
+.header-nav { display: flex; align-items: center; gap: 28px; margin-left: auto; font-size: 15px; }
+.header-nav a { text-decoration: none; white-space: nowrap; }
+.header-nav a[href]:hover { text-decoration: underline; text-underline-offset: 5px; }
+.header-nav a[aria-disabled=true] { cursor: default; }
+@media (max-width: 640px) {
+  .header-inner { height: auto; min-height: 112px; padding-block: 18px; flex-wrap: wrap; gap: 14px; }
+  .header-nav { width: 100%; margin-left: 0; justify-content: space-between; gap: 10px; font-size: 12px; }
+  .hero { padding-top: 155px; }
+}

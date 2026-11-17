@@ -11,6 +11,12 @@ with sync_playwright() as p:
     page.on("pageerror", lambda error: errors.append(str(error)))
     assert page.goto("http://127.0.0.1:8000").status == 200
     page.locator(".session").last.wait_for()
+    nav = page.get_by_role("navigation", name="Main navigation")
+    assert nav.get_by_role("link").all_text_contents() == ["Schedule", "CFP", "Getting Here", "Organisers"]
+    assert nav.get_by_role("link", name="Schedule", exact=True).get_attribute("href") == "#programme"
+    assert nav.locator("[aria-disabled=true]").count() == 3
+    nav.get_by_role("link", name="Schedule", exact=True).click()
+    assert page.url.endswith("#programme")
     assert page.locator(".session").count() == 12
     assert page.locator(".session.has-details .session-title").all_text_contents() == ["Plenary Talk: Speaker TBA", "Invited Talk: Speaker TBA", "Invited Talk: Speaker TBA", "Lunch", "Plenary Talk: Speaker TBA", "Panel", "Drinks Reception", "Dinner"]
     assert page.locator("article.session").count() == 12
