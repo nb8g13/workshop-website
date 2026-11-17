@@ -20,7 +20,7 @@ function selectDay(day,focus=false){
   const date=day===0?'2027-04-08':'2027-04-09';
   schedule.innerHTML=sessions.map(s=>{
     const content=`<time class="session-time" datetime="${date}T${s.time}:00+01:00">${s.time}</time><h3 class="session-title">${s.title}</h3>`;
-    const detail=s.speaker?`<div class="session-body speaker-details"><p>${s.detail}</p><img class="speaker-portrait" src="assets/speaker.svg" alt="Placeholder portrait for a speaker to be announced" loading="lazy" width="120" height="120"></div>`:s.hasDetails?`<div class="session-body"><p class="detail-label">Session details</p><p>${s.detail}</p></div>`:'';
+    const detail=s.speaker?`<div class="session-body speaker-details"><img class="speaker-portrait" src="assets/speaker.svg" alt="Placeholder portrait for a speaker to be announced" loading="lazy" width="120" height="120"><p>${s.detail}</p></div>`:s.hasDetails?`<div class="session-body"><p class="detail-label">Session details</p><p>${s.detail}</p></div>`:'';
     return `<article class="session${s.hasDetails?' has-details':''}"><div class="session-summary">${content}</div>${detail}</article>`;
   }).join('');
   if(focus)tabs[day].focus();
