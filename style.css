@@ -137,7 +137,7 @@ button:focus-visible, a:focus-visible, summary:focus-visible, [tabindex]:focus-v
   filter: none;
   mix-blend-mode: normal;
 }
-.partner img.logo-bold { background: var(--blue); padding: 10px 12px; }
+.partner img.logo-bold { background: transparent; }
 @media (max-width: 640px) {
   .partner { min-height: 82px; }
   .partner img.partner-logo { max-width: calc(100% - 24px); height: 60px; }
