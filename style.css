@@ -60,21 +60,19 @@ button:focus-visible, a:focus-visible, summary:focus-visible, [tabindex]:focus-v
   .hero-actions { gap: 10px; }
 }
 
-/* One continuous venue photograph behind the navigation and introduction. */
+/* Solid Oxford blue navigation above the venue photograph. */
 .site-header {
-  position: absolute;
-  inset: 0 0 auto;
-  z-index: 2;
-  background: rgba(0, 33, 71, .82);
+  position: relative;
+  background: var(--blue);
   border-top: 0;
   padding-top: 5px;
 }
 .hero {
-  min-height: 855px;
-  padding-top: 179px;
+  min-height: 740px;
+  padding-top: 64px;
 }
 @media (max-width: 640px) {
-  .hero { min-height: 0; padding-top: 123px; }
+  .hero { min-height: 0; padding-top: 32px; }
 }
 
 .hero .venue-line { margin-bottom: 12px; }
@@ -263,5 +261,5 @@ summary.session-summary { cursor: pointer; }
 @media (max-width: 640px) {
   .header-inner { height: auto; min-height: 112px; padding-block: 18px; flex-wrap: wrap; gap: 14px; }
   .header-nav { width: 100%; margin-left: 0; justify-content: space-between; gap: 10px; font-size: 12px; }
-  .hero { padding-top: 155px; }
+  .hero { padding-top: 32px; }
 }

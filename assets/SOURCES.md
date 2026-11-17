@@ -29,4 +29,4 @@ Original logo files are preserved. Logos are displayed in their original colours
 
 - `venue-exterior.jpg`: [Sultan Nazrin Shah Centre exterior, Worcester College](https://www.worc.ox.ac.uk/wp-content/uploads/2023/11/External-2.jpg), selected by the organiser for the opening section and navigation backdrop.
 
-- `venue-architecture.jpg`: [Sultan Nazrin Shah Centre, New Oxford Architecture](https://newoxfordarchitecture.com/wp-content/uploads/2018/11/sultan-nazrin-shah-1.jpg), selected by the organiser for the current opening section and navigation backdrop.
+- `venue-architecture.jpg`: [Sultan Nazrin Shah Centre, New Oxford Architecture](https://newoxfordarchitecture.com/wp-content/uploads/2018/11/sultan-nazrin-shah-1.jpg), selected by the organiser for the current opening section background.
