@@ -158,3 +158,6 @@ button:focus-visible, a:focus-visible, summary:focus-visible, [tabindex]:focus-v
   .contribution-section { padding: 44px 0; }
   .contribution-section p { font-size: 16px; margin: 20px 0 24px; }
 }
+
+/* Oxford lilac distinguishes attendance applications from paper submissions. */
+.invitation-section { background: #d1bdd5; }

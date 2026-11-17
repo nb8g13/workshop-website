@@ -30,8 +30,9 @@ selectDay(0);
 const dialog=document.querySelector('#info-dialog');
 document.querySelectorAll('[data-dialog]').forEach(button=>button.addEventListener('click',()=>{
   const registration=button.dataset.dialog==='registration';
-  document.querySelector('#dialog-title').textContent=registration?'Registration is coming soon':'Share your work at OxSAS';
-  document.querySelector('#dialog-copy').textContent=registration?'Registration for OxSAS 2027 is not open yet. Details on how to register your interest and attend will be published here.':'The call for contributions is being prepared. Submission topics, formats, deadlines and instructions will be published here.';
+  const invitation=button.dataset.dialog==='invitation';
+  document.querySelector('#dialog-title').textContent=invitation?'Applications are coming soon':registration?'Registration is coming soon':'Share your work at OxSAS';
+  document.querySelector('#dialog-copy').textContent=invitation?'The attendance application form is not available yet. The link and application details will be published here when applications open.':registration?'Registration for OxSAS 2027 is not open yet. Details on how to register your interest and attend will be published here.':'The call for contributions is being prepared. Submission topics, formats, deadlines and instructions will be published here.';
   dialog.showModal();
 }));
 document.querySelectorAll('.close-dialog,.close-button').forEach(button=>button.addEventListener('click',()=>dialog.close()));
