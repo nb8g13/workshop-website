@@ -8,8 +8,8 @@
   <title>OxSAS 2027 · Oxford Workshop on Agent Safety, Alignment and Security</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif:wght@400;500;600&family=Roboto:wght@400;450;500;600;700&display=swap" rel="stylesheet">
-  <link rel="preload" as="image" href="assets/venue-architecture.jpg">
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..700&family=Geist+Mono:wght@400..600&family=Newsreader:ital,opsz,wght@0,6..72,300..600;1,6..72,300..600&display=swap" rel="stylesheet">
+  <link rel="preload" as="image" href="assets/venue-exterior.jpg">
   <link rel="stylesheet" href="style.css">
   <script src="app.js" defer></script>
 </head>
@@ -18,66 +18,122 @@
   <header class="site-header">
     <div class="container header-inner">
       <a class="wordmark" href="#" aria-label="OxSAS home">OxSAS</a>
-      <span class="header-description">Oxford Workshop on<br>Agent Safety, Alignment and Security</span>
       <nav class="header-nav" aria-label="Main navigation">
-        <a href="#programme">Schedule</a>
+        <a href="#speakers">Speakers</a>
+        <!-- Unlisted for now: remove `hidden` to show the schedule page in the navigation. -->
+        <a href="schedule.html" hidden>Schedule</a>
         <a role="link" aria-disabled="true">CFP</a>
         <a role="link" aria-disabled="true">Getting Here</a>
         <a role="link" aria-disabled="true">Organisers</a>
       </nav>
     </div>
   </header>
+
   <main id="main">
-    <h1 class="sr-only">Oxford Workshop on Agent Safety, Alignment and Security</h1>
     <section class="hero" aria-labelledby="hero-title">
-      <div class="hero-copy">
-        <h2 class="hero-title" id="hero-title">The Age of AI Agents is here.</h2>
-        <p class="intro">Recent advances in artificial intelligence have produced agents with increasingly rich and surprising capabilities. However, such agents also propose critical safety risks, as highlighted by recent security incidents caused by the proliferation of agent swarms. This workshop aims to bring together technical AI experts across the UK, and the world, to discuss the challenges associated with making AI safe, secure and aligned.</p>
-        <div class="hero-details">
-        <p class="venue-line"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M19 10c0 5-7 11-7 11S5 15 5 10a7 7 0 1 1 14 0Z"/><circle cx="12" cy="10" r="2.4"/></svg><span>Sultan Nazrin Shah Centre<br><span class="muted">Worcester College, University of Oxford</span></span></p>
-        <p class="event-date"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4M17 3v4M3 11h18M7 15h2M11 15h2M15 15h2M7 18h2M11 18h2"/></svg><span><time datetime="2027-04-08">Thursday 8 April</time> &amp; <time datetime="2027-04-09">Friday 9 April 2027</time></span></p>
-        </div>
+      <figure class="hero-media">
+        <img src="assets/venue-exterior.jpg" alt="" width="1500" height="1000" fetchpriority="high">
+      </figure>
+      <div class="container hero-inner">
+        <p class="hero-kicker">OxSAS 2027</p>
+        <h1 class="hero-title" id="hero-title"><span>Oxford Workshop on Agent Safety, Alignment &amp;&nbsp;Security</span></h1>
+        <p class="hero-sub"><span>Two days of discussion, talks and frontier research on the present and future of AI safety, alignment and security.</span></p>
+        <ul class="hero-chips" aria-label="Key details">
+          <li class="accent"><time datetime="2027-04-08">8</time>–<time datetime="2027-04-09">9 April 2027</time></li>
+          <li>Worcester College, Oxford</li>
+          <li>In person</li>
+        </ul>
       </div>
     </section>
+
     <section class="endorsements" aria-label="Event endorsements">
-      <div class="container">
+      <div class="container endorse-inner">
         <p class="eyebrow">Endorsed by</p>
-        <div class="partner-row">
-          <div class="partner oxford-partner"><img class="partner-logo logo-oxford" src="assets/oxford-logo.jpg" alt="University of Oxford" loading="lazy"></div>
-          <div class="partner"><img class="partner-logo logo-bold" src="assets/bold-logo.svg" alt="BOLD Lab" loading="lazy"></div>
-          <div class="partner"><img class="partner-logo logo-sofair" src="assets/sofair-logo.webp" alt="SOFAIR Lab" loading="lazy"></div>
-          <div class="partner"><img class="partner-logo logo-aisi" src="assets/aisi-logo.svg" alt="AI Security Institute (AISI)" loading="lazy"></div>
+        <ul class="partner-row">
+          <li><img class="partner-logo" src="assets/oxford-logo.jpg" alt="University of Oxford" loading="lazy"></li>
+          <li><img class="partner-logo" src="assets/bold-logo.svg" alt="BOLD Lab" loading="lazy"></li>
+          <li><img class="partner-logo" src="assets/sofair-logo.webp" alt="SOFAIR Lab" loading="lazy"></li>
+          <li><img class="partner-logo" src="assets/aisi-logo.svg" alt="AI Security Institute (AISI)" loading="lazy"></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section about" id="about" aria-labelledby="about-title">
+      <div class="container about-grid">
+        <figure class="framed">
+          <img src="assets/auditorium.jpg" alt="The auditorium of the Sultan Nazrin Shah Centre, with curved oak panelling and tiered seating facing a lectern" width="2100" height="1400" loading="lazy">
+          <figcaption>Sultan Nazrin Shah Centre, Worcester College.</figcaption>
+        </figure>
+        <div class="about-copy">
+          <p class="eyebrow">About the workshop</p>
+          <h2 class="display" id="about-title">The implications of unsafe AI are no longer hypothetical.</h2>
+          <p class="lede">Recent advances in AI have produced agents with increasingly rich, surprising and human (or superhuman) capabilities. Simultaneously, these capabilities pose critical safety risks, in the form of autonomous systems making decisions without proper oversight. These concerns are highlighted by recent security incidents caused by the proliferation of agent swarms. This workshop aims to bring together technical AI experts across the UK and the world, to discuss the challenges associated with making AI safe, secure and aligned.</p>
+          <dl class="facts">
+            <div><dt>When</dt><dd><time datetime="2027-04-08">Thursday 8</time> &amp; <time datetime="2027-04-09">Friday 9 April 2027</time></dd></div>
+            <div><dt>Where</dt><dd>Sultan Nazrin Shah Centre, Worcester College, University of Oxford</dd></div>
+          </dl>
         </div>
       </div>
     </section>
-    <section class="contribution-section invitation-section" aria-labelledby="invitation-title">
+
+    <section class="section speakers" id="speakers" aria-labelledby="speakers-title">
       <div class="container">
-        <h2 id="invitation-title">Interested in Attending?</h2>
-        <p>If you are working on the safety, alignment, or security of AI agents and would like to attend the event please fill out an application form by following the link below. We aim to invite a range of students, academics, grant makers and industy professionals across different career stages. We also have (limited) funding support for transport and accomodation. The venue is unfortunately limited to 100 attendees, so it is unlikely that we will be able to approve all applications. We will notify applicants as soon as we have decided on the final list of invitees.</p>
-        <button class="button" data-dialog="invitation">Apply for an Invite <span aria-hidden="true">↗</span></button>
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Invited talks</p>
+            <h2 class="display" id="speakers-title">Speakers</h2>
+          </div>
+          <p class="section-note">We are finalising our line-up of invited speakers, who will be announced here closer to the workshop.</p>
+        </div>
+        <div class="speaker-group">
+          <h3 class="group-label">Plenary talks</h3>
+          <ul class="speaker-grid plenary" data-speaker-group="plenary"></ul>
+        </div>
+        <div class="speaker-group">
+          <h3 class="group-label">Invited talks</h3>
+          <ul class="speaker-grid invited" data-speaker-group="invited"></ul>
+        </div>
+        <p class="speakers-foot">The programme also includes contributed talks selected from submitted papers, poster sessions and a panel discussion. <a href="#get-involved">Submit your work <span aria-hidden="true">→</span></a></p>
       </div>
     </section>
-    <section class="contribution-section" aria-labelledby="contribution-title">
+
+    <section class="section get-involved" id="get-involved" aria-labelledby="involved-title">
       <div class="container">
-        <h2 id="contribution-title">Contribute to the discussion.</h2>
-        <p>Contribute to the discussion by submitting your own work! We are accepting five page manuscripts on technical work that addresses the safety, alignment, and security of agentic AI systems. The best submitted work will be accepted for presentation at the workshop during designated poster sessions. The very best work will even be selected for contributed talks alongside our invited speakers. You can find out more information in the full call for papers by following the link below!</p>
-        <button class="button" data-dialog="contributions">Call for Papers <span aria-hidden="true">↗</span></button>
-      </div>
-    </section>
-    <section class="programme-background" id="programme" aria-labelledby="programme-title">
-      <div class="programme container">
-      <div class="section-heading"><h2 id="programme-title">Schedule</h2></div>
-      <div class="programme-toolbar"><div class="day-tabs" role="tablist" aria-label="Workshop day"><button id="thursday-tab" role="tab" aria-selected="true" aria-controls="schedule" tabindex="0" data-day="0"><span>Thursday</span></button><button id="friday-tab" role="tab" aria-selected="false" aria-controls="schedule" tabindex="-1" data-day="1"><span>Friday</span></button></div></div>
-      <div id="schedule" role="tabpanel" aria-labelledby="thursday-tab" tabindex="0"></div>
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Get involved</p>
+            <h2 class="display" id="involved-title">Join us in Oxford</h2>
+          </div>
+        </div>
+        <div class="cta-grid">
+          <article class="cta-card cta-attend" aria-labelledby="invitation-title">
+            <p class="cta-index">01 · Attend</p>
+            <h3 id="invitation-title">Interested in attending?</h3>
+            <p>If you are working on the safety, alignment, or security of AI agents and would like to attend the event please fill out an application form by following the link below. We aim to invite a range of students, academics, grant makers and industry professionals across different career stages. We also have (limited) funding support for transport and accommodation. The venue is unfortunately limited to 100 attendees, so it is unlikely that we will be able to approve all applications. We will notify applicants as soon as we have decided on the final list of invitees.</p>
+            <button class="button" data-dialog="invitation">Apply for an Invite <span aria-hidden="true">↗</span></button>
+          </article>
+          <article class="cta-card cta-contribute" aria-labelledby="contribution-title">
+            <p class="cta-index">02 · Contribute</p>
+            <h3 id="contribution-title">Contribute to the discussion.</h3>
+            <p>Contribute to the discussion by submitting your own work! We are accepting five page manuscripts on technical work that addresses the safety, alignment, and security of agentic AI systems. The best submitted work will be accepted for presentation at the workshop during designated poster sessions. The very best work will even be selected for contributed talks alongside our invited speakers. You can find out more information in the full call for papers by following the link below!</p>
+            <button class="button" data-dialog="contributions">Call for Papers <span aria-hidden="true">↗</span></button>
+          </article>
+        </div>
       </div>
     </section>
   </main>
-  <footer>
-    <div class="container footer-main">
-      <a class="wordmark" href="#">OxSAS</a>
-      <p>Oxford Workshop on Agent Safety,<br>Alignment and Security</p>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-top">
+        <p class="footer-name">Oxford Workshop on Agent Safety, Alignment and Security</p>
+        <div><p class="eyebrow">When</p><p>Thursday 8 &amp; Friday 9 April 2027</p></div>
+        <div><p class="eyebrow">Where</p><p>Sultan Nazrin Shah Centre<br>Worcester College, Oxford</p></div>
+      </div>
+      <a class="footer-mark" href="#" aria-label="OxSAS, back to top">OxSAS</a>
     </div>
   </footer>
-  <dialog id="info-dialog" aria-labelledby="dialog-title"><button class="close-dialog" aria-label="Close dialog">×</button><p class="eyebrow">OxSAS 2027</p><h2 id="dialog-title"></h2><p id="dialog-copy"></p><button class="button primary close-button">Back to the workshop</button></dialog>
+
+  <dialog id="info-dialog" aria-labelledby="dialog-title"><button class="close-dialog" aria-label="Close dialog">×</button><p class="eyebrow">OxSAS 2027</p><h2 id="dialog-title"></h2><p id="dialog-copy"></p><button class="button close-button">Back to the workshop</button></dialog>
 </body>
 </html>

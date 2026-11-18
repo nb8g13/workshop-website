@@ -2,7 +2,7 @@
 
 Homepage for the Oxford Workshop on Agent Safety, Alignment and Security, 8–9 April 2027 at the Sultan Nazrin Shah Centre, Worcester College, Oxford.
 
-A dependency-free static site using HTML, CSS and JavaScript. Oxford blue, Roboto and Noto Serif follow the [University's current brand guidance](https://www.ox.ac.uk/about/the-university/brand/guidelines).
+A dependency-free static site using HTML, CSS and JavaScript. Colours follow the University of Oxford palette ([brand guidance](https://www.ox.ac.uk/about/the-university/brand/guidelines)): Oxford blue for type and dark bands, shell grey as the page canvas, and sky, lilac, peach, sage, dusk and sienna as accents. Type is Newsreader (headings), Geist (body) and Geist Mono (labels and times), via Google Fonts.
 
 ## Preview
 
@@ -14,11 +14,10 @@ Run `python3 scripts/build.py`. The generated `dist/` directory is ready for sta
 
 ## Editing
 
-- `index.html`: introduction, venue, endorsements, footer and registration/contribution notices.
-- `style.css`: responsive layout and brand styling.
-- `app.js`: both days' provisional programme, session details, tabs and dialogs.
+- `index.html`: hero, endorsements, about, speakers, attend/contribute cards, footer.
+- `schedule.html`: the schedule page. It is **unlisted**: reachable at `/schedule.html`, marked `noindex`, and not shown in the homepage navigation. To publish it, remove `hidden` from the Schedule link in `index.html`'s navigation.
+- `app.js`: the homepage speaker list (`speakers`, fill in `name`, `affiliation` and optionally `photo` as speakers confirm), both days' provisional programme, day tabs and the "coming soon" dialogs.
+- `style.css`: palette tokens at the top, then layout by section.
 - `assets/`: photography and speaker placeholder; see `assets/SOURCES.md` for image credits.
 
-Speakers, contact details, registration and submission links remain to be confirmed. Thursday and Friday have separate schedules; Friday finishes with closing remarks at 16:10. All four endorsers use supplied logo artwork, displayed in their original colours on an Oxford shell grey endorsement band.
-
-The schedule is a standalone Oxford peach (#E08D79) section, with navy text and underline separators.
+Speakers, contact details, registration and submission links remain to be confirmed. Thursday and Friday have separate schedules; Friday finishes with closing remarks at 16:10.

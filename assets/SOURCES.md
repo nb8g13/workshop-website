@@ -17,16 +17,16 @@ Endorser artwork supplied or explicitly selected by the organiser:
 - `sofair-logo.webp`: https://www.sofair.uk/__l5e/assets-v1/6f698c03-b142-4a3a-bcec-548458b1c218/sofair-logo-plain.png (the server delivers WebP despite the URL suffix).
 - `aisi-logo.svg`: https://cdn.prod.website-files.com/663bd486c5e4c81588db7a1d/663bd707cb0214d8b72951b5_5a103bfcb506b52b4e099f3dc675c649_AISI%20Logo%20Colour%20Dark.svg
 
-Original logo files are preserved. Logos are displayed in their original colours on an Oxford shell grey (#F1EEE9) band.
+Original logo files are preserved. Logos are displayed in their original colours on a white endorsement band.
 
  Brand references: [Oxford brand guidelines](https://www.ox.ac.uk/about/the-university/brand/guidelines). Fonts: Roboto and Noto Serif via Google Fonts.
 
-- `auditorium.jpg`: Sultan Nazrin Shah Centre auditorium, [Worcester College supplied photograph](https://www.worc.ox.ac.uk/wp-content/uploads/2023/11/Nazrin-Shah-Auditorium-1-2100x1400.jpg), selected by the organiser.
+- `auditorium.jpg`: Sultan Nazrin Shah Centre auditorium, [Worcester College supplied photograph](https://www.worc.ox.ac.uk/wp-content/uploads/2023/11/Nazrin-Shah-Auditorium-1-2100x1400.jpg), selected by the organiser. Used in the homepage "About the workshop" section.
 
 - `dinner-hall.jpg`: [Worcester College dining hall photograph](https://www.worc.ox.ac.uk/wp-content/uploads/2023/12/27-hall-in-2015.jpg), selected by the organiser. Displayed with a responsive CSS crop; original image retained.
 
 - `reception-foyer.jpg`: [Sultan Nazrin Shah Centre foyer, Price & Myers](https://www.pricemyers.com/img/project_content_image1/444/2_980x750.jpg), selected by the organiser. Displayed with a responsive CSS crop; original image retained.
 
-- `venue-exterior.jpg`: [Sultan Nazrin Shah Centre exterior, Worcester College](https://www.worc.ox.ac.uk/wp-content/uploads/2023/11/External-2.jpg), selected by the organiser for the opening section and navigation backdrop.
+- `venue-exterior.jpg`: [Sultan Nazrin Shah Centre exterior, Worcester College](https://www.worc.ox.ac.uk/wp-content/uploads/2023/11/External-2.jpg), selected by the organiser. Currently the homepage hero photograph.
 
-- `venue-architecture.jpg`: [Sultan Nazrin Shah Centre, New Oxford Architecture](https://newoxfordarchitecture.com/wp-content/uploads/2018/11/sultan-nazrin-shah-1.jpg), selected by the organiser for the current opening section background.
+- `venue-architecture.jpg`: [Sultan Nazrin Shah Centre, New Oxford Architecture](https://newoxfordarchitecture.com/wp-content/uploads/2018/11/sultan-nazrin-shah-1.jpg), selected by the organiser; the previous hero background (not currently used).

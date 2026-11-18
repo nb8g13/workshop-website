@@ -1,3 +1,31 @@
+/* OxSAS 2027: homepage speakers, the unlisted schedule page, and the "coming soon" dialogs. */
+
+/* ---------- Speakers (homepage) ----------
+   As speakers confirm, fill in `name`, `affiliation` and optionally `photo`
+   (e.g. 'assets/speakers/jane-doe.jpg', ideally square). Blank fields display as TBC. */
+const speakers = [
+  {group:'plenary', name:'', affiliation:'', photo:''},
+  {group:'plenary', name:'', affiliation:'', photo:''},
+  {group:'plenary', name:'', affiliation:'', photo:''},
+  {group:'invited', name:'', affiliation:'', photo:''},
+  {group:'invited', name:'', affiliation:'', photo:''},
+  {group:'invited', name:'', affiliation:'', photo:''},
+  {group:'invited', name:'', affiliation:'', photo:''},
+  {group:'invited', name:'', affiliation:'', photo:''},
+  {group:'invited', name:'', affiliation:'', photo:''}
+];
+const tints = ['sky','lilac','peach','sage','dusk'];
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const silhouette = '<svg class="silhouette" viewBox="0 0 200 180" aria-hidden="true" focusable="false"><circle cx="100" cy="62" r="36"/><path d="M24 180v-22c0-38 34-62 76-62s76 24 76 62v22z"/></svg>';
+document.querySelectorAll('[data-speaker-group]').forEach(list => {
+  list.innerHTML = speakers.map((s, i) => s.group !== list.dataset.speakerGroup ? '' : `<li class="speaker-card">
+    <div class="speaker-photo" style="--tint:var(--${tints[i % tints.length]})">${s.photo ? `<img src="${esc(s.photo)}" alt="" loading="lazy">` : silhouette}</div>
+    <h4 class="speaker-name">${esc(s.name || 'Speaker TBC')}</h4>
+    <p class="speaker-affil">${esc(s.affiliation || 'To be announced')}</p>
+  </li>`).join('');
+});
+
+/* ---------- Schedule (schedule.html) ---------- */
 const thursdaySessions = [
   {time:'09:00',title:'Registration and Refreshments',detail:'Arrive, collect your badge and meet fellow attendees over refreshments.'},
   {time:'09:30',title:'Welcome',detail:'Welcome to OxSAS and an introduction to the workshop. Speaker to be announced.'},
@@ -41,18 +69,24 @@ function selectDay(day,focus=false){
   }).join('');
   if(focus)tabs[day].focus();
 }
-tabs.forEach((tab,i)=>{
-  tab.addEventListener('click',()=>selectDay(i));
-  tab.addEventListener('keydown',e=>{if(['ArrowLeft','ArrowRight','Home','End'].includes(e.key)){e.preventDefault();selectDay(e.key==='Home'?0:e.key==='End'?1:1-i,true);}});
-});
-selectDay(0);
+if(schedule&&tabs.length){
+  tabs.forEach((tab,i)=>{
+    tab.addEventListener('click',()=>selectDay(i));
+    tab.addEventListener('keydown',e=>{if(['ArrowLeft','ArrowRight','Home','End'].includes(e.key)){e.preventDefault();selectDay(e.key==='Home'?0:e.key==='End'?1:1-i,true);}});
+  });
+  selectDay(0);
+}
+
+/* ---------- "Coming soon" dialogs (homepage) ---------- */
 const dialog=document.querySelector('#info-dialog');
-document.querySelectorAll('[data-dialog]').forEach(button=>button.addEventListener('click',()=>{
-  const registration=button.dataset.dialog==='registration';
-  const invitation=button.dataset.dialog==='invitation';
-  document.querySelector('#dialog-title').textContent=invitation?'Applications are coming soon':registration?'Registration is coming soon':'Share your work at OxSAS';
-  document.querySelector('#dialog-copy').textContent=invitation?'The attendance application form is not available yet. The link and application details will be published here when applications open.':registration?'Registration for OxSAS 2027 is not open yet. Details on how to register your interest and attend will be published here.':'The call for contributions is being prepared. Submission topics, formats, deadlines and instructions will be published here.';
-  dialog.showModal();
-}));
-document.querySelectorAll('.close-dialog,.close-button').forEach(button=>button.addEventListener('click',()=>dialog.close()));
-dialog.addEventListener('click',e=>{const r=dialog.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)dialog.close();});
+if(dialog){
+  document.querySelectorAll('[data-dialog]').forEach(button=>button.addEventListener('click',()=>{
+    const registration=button.dataset.dialog==='registration';
+    const invitation=button.dataset.dialog==='invitation';
+    document.querySelector('#dialog-title').textContent=invitation?'Applications are coming soon':registration?'Registration is coming soon':'Share your work at OxSAS';
+    document.querySelector('#dialog-copy').textContent=invitation?'The attendance application form is not available yet. The link and application details will be published here when applications open.':registration?'Registration for OxSAS 2027 is not open yet. Details on how to register your interest and attend will be published here.':'The call for contributions is being prepared. Submission topics, formats, deadlines and instructions will be published here.';
+    dialog.showModal();
+  }));
+  document.querySelectorAll('.close-dialog,.close-button').forEach(button=>button.addEventListener('click',()=>dialog.close()));
+  dialog.addEventListener('click',e=>{const r=dialog.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)dialog.close();});
+}
