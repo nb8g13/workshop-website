@@ -38,11 +38,14 @@ with sync_playwright() as p:
     assert page.locator(".plenary .speaker-card").count() == 3
     assert page.locator(".invited .speaker-card").count() == 6
     assert page.locator(".speaker-name").all_text_contents() == ["Speaker TBC"] * 9
-    for name in ("Call for Papers", "Apply for an Invite"):
-        page.get_by_role("button", name=name).click()
-        assert page.get_by_role("dialog").is_visible()
-        page.keyboard.press("Escape")
-        assert not page.get_by_role("dialog").is_visible()
+    for name in ("application form", "Apply for an Invitation"):
+        link = page.get_by_role("link", name=name, exact=True)
+        assert link.is_visible()
+        assert link.get_attribute("href") == "https://forms.gle/S3A6YgKy3JvNqMYe7"
+    page.get_by_role("button", name="Call for Papers").click()
+    assert page.get_by_role("dialog").is_visible()
+    page.keyboard.press("Escape")
+    assert not page.get_by_role("dialog").is_visible()
     check_images_and_overflow(page, "homepage")
     page.screenshot(path="/private/tmp/oxsas-desktop.png", full_page=True)
     page.set_viewport_size({"width": 390, "height": 844})
