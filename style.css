@@ -202,12 +202,23 @@ button { font: inherit; color: inherit; cursor: pointer; -webkit-tap-highlight-c
 .framed figcaption { max-width: 38ch; margin-top: 32px; font-size: 13px; line-height: 1.55; color: var(--ink-2); }
 .about-copy { padding-top: 8px; }
 .about-copy .display { margin-bottom: 36px; }
-.lede { margin: 0; font-size: 19px; line-height: 1.7; }
+.lede { margin: 0; font-size: 19px; line-height: 1.7; text-align: justify; hyphens: auto; -webkit-hyphens: auto; hyphenate-limit-chars: 10 4 4; }
+/* Drop cap: spans exactly three lines (cap height of line 1 to baseline of line 3). */
 .lede::first-letter {
   float: left;
-  margin: .06em .12em 0 0;
-  font: 400 4.3em/.8 var(--serif);
+  margin: .1em .1em 0 0;
+  font: 400 4.1em/.78 var(--serif);
   color: var(--sienna);
+}
+@supports (initial-letter: 3) or (-webkit-initial-letter: 3) {
+  .lede::first-letter {
+    float: none;
+    margin: 0 .14em 0 0;
+    font-size: 1em;
+    line-height: inherit;
+    -webkit-initial-letter: 3;
+    initial-letter: 3;
+  }
 }
 .facts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 32px; margin: 48px 0 0; }
 .facts > div { padding: 16px 0 22px; border-top: 1px solid var(--rule); }
@@ -394,7 +405,7 @@ dialog h2 { margin: 0; font: 400 34px/1.1 var(--serif); letter-spacing: -.02em; 
   .hero-title { font-size: clamp(34px, 9.6vw, 44px); line-height: 1.38; }
   .hero-sub { font-size: 17px; }
   .hero-chips li { font-size: 12px; padding: 8px 9px; }
-  .lede { font-size: 17px; }
+  .lede { font-size: 17px; text-align: left; hyphens: manual; -webkit-hyphens: manual; } /* narrow column: justifying opens large word gaps */
   .facts { grid-template-columns: minmax(0, 1fr); margin-top: 36px; }
   .facts dd { font-size: 18px; }
   .speaker-grid { gap: 28px 14px; }
