@@ -18,6 +18,7 @@ Run `python3 scripts/build.py`. The generated `dist/` directory is ready for sta
 - `schedule.html`: the schedule page. It is **unlisted**: reachable at `/schedule.html`, marked `noindex`, and not shown in the homepage navigation. To publish it, remove `hidden` from the Schedule link in `index.html`'s navigation.
 - `app.js`: the homepage speaker list (`speakers`, fill in `name`, `affiliation` and optionally `photo` as speakers confirm), both days' provisional programme, day tabs and the Call for Papers dialog.
 - `style.css`: palette tokens at the top, then layout by section.
+- `flyer.html`: one-page A4 print flyer using the homepage's copy, palette and photography (no speaker details). Run `python3 scripts/flyer.py` to render `flyer.pdf` with Google Chrome.
 - `assets/`: photography and speaker placeholder; see `assets/SOURCES.md` for image credits.
 
 Speakers, contact details, and the paper submission link remain to be confirmed. Thursday and Friday have separate schedules; Friday finishes with closing remarks at 16:10.

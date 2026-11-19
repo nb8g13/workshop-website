@@ -1,0 +1,270 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>OxSAS 2027 · Flyer</title>
+  <!-- One-page A4 flyer using the homepage's palette, type, copy and photography.
+       Make the PDF with: python3 scripts/flyer.py
+       (or print this page from Chrome: A4, margins none, background graphics on). -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300..600;1,6..72,300..600&amp;family=Roboto:wght@400..700&amp;display=swap" rel="stylesheet">
+  <style>
+    /* Palette and type tokens, as in style.css. */
+    :root {
+      --ox-blue: #002147;
+      --shell: #F1EEE9;
+      --sky: #B9D6F2;
+      --lilac: #D1BDD5;
+      --peach: #E08D79;
+      --sienna: #994636;
+      --ink: var(--ox-blue);
+      --ink-2: #3F5671;
+      --rule: rgba(0, 33, 71, .16);
+      --on-dark-2: rgba(255, 255, 255, .78);
+      --serif: 'Newsreader', serif;
+      --sans: 'Roboto', sans-serif;
+      --pad: 13mm;
+    }
+
+    @page { size: A4; margin: 0; }
+    *, *::before, *::after { box-sizing: border-box; }
+    html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    body {
+      margin: 0;
+      background: #8a8f98;
+      color: var(--ink);
+      font: 400 9pt/1.6 var(--sans);
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+    }
+    .sheet {
+      display: flex;
+      flex-direction: column;
+      width: 210mm;
+      height: 297mm;
+      margin: 24px auto;
+      overflow: hidden;
+      background: var(--shell);
+      box-shadow: 0 10px 40px rgba(0, 0, 0, .28);
+    }
+    @media print {
+      body { background: none; }
+      .sheet { margin: 0; box-shadow: none; }
+    }
+    .wrap { padding-inline: var(--pad); }
+    p { margin: 0; }
+    a { color: inherit; text-decoration: none; }
+    .eyebrow { font: 500 8pt/1.4 var(--sans); color: var(--ink-2); }
+
+    /* ---------- Hero: venue photograph with highlighted title boxes ---------- */
+    .hero {
+      position: relative;
+      flex: none;
+      height: 111mm;
+      overflow: hidden;
+      background: var(--ox-blue);
+    }
+    /* Sky behind the title; the facade sits along the bottom with a strip of lawn. */
+    .hero > img {
+      position: absolute;
+      left: 50%;
+      bottom: -29mm;
+      width: 218mm;
+      height: auto;
+      transform: translateX(-50%);
+    }
+    .hero-inner { position: relative; padding-top: 10mm; }
+    .hero-top { display: flex; align-items: center; justify-content: space-between; gap: 4mm; }
+    .wordmark {
+      display: inline-block;
+      padding: 3mm;
+      text-box: trim-both cap alphabetic;
+      background: var(--ox-blue);
+      color: #fff;
+      font: 500 15pt/1 var(--serif);
+      letter-spacing: -.01em;
+    }
+    .hero-chips { display: flex; gap: 1.5mm; margin: 0; padding: 0; list-style: none; }
+    .hero-chips li {
+      padding: 2.6mm 3.2mm;
+      background: var(--ox-blue);
+      color: #fff;
+      font: 500 9pt/1 var(--sans);
+      letter-spacing: .02em;
+    }
+    .hero-title {
+      max-width: 17em;
+      margin: 9mm 0 0;
+      font: 400 29pt/1.34 var(--serif);
+      letter-spacing: -.022em;
+      color: #fff;
+    }
+    .hero-title span, .hero-sub span {
+      -webkit-box-decoration-break: clone;
+      box-decoration-break: clone;
+    }
+    /* Extra top padding centres the letters optically, as on the site. */
+    .hero-title span { padding: .16em .2em .03em; background: var(--ox-blue); }
+    .hero-sub {
+      max-width: 34em;
+      margin: 3mm 0 0;
+      font: 400 11.5pt/1.62 var(--sans);
+      color: var(--ox-blue);
+    }
+    .hero-sub span { padding: .14em .4em; background: var(--shell); }
+
+    /* ---------- Endorsements ---------- */
+    .endorsements { flex: none; background: #fff; border-bottom: 1px solid var(--rule); }
+    .endorse-inner { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 8mm; padding-block: 3.5mm; }
+    .partner-row { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); margin: 0; padding: 0; list-style: none; }
+    .partner-row li { display: flex; align-items: center; justify-content: center; height: 12mm; padding-inline: 3.5mm; border-left: 1px solid var(--rule); }
+    .partner-row img { display: block; width: 100%; max-width: 32mm; height: 8.5mm; object-fit: contain; }
+
+    /* ---------- About ---------- */
+    .about { flex: 1; display: flex; flex-direction: column; justify-content: center; padding-block: 5mm 7mm; }
+    .display {
+      margin: 0 0 4.5mm;
+      font: 400 21pt/1.04 var(--serif);
+      letter-spacing: -.025em;
+    }
+    .about-grid { display: grid; grid-template-columns: 50mm minmax(0, 1fr); gap: 9mm; }
+    .framed { position: relative; margin: 0 3mm 3mm 0; }
+    .framed img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: 55% 62%;
+      box-shadow: 3mm 3mm 0 var(--peach);
+    }
+    .lede { font-size: 9pt; line-height: 1.58; text-align: justify; hyphens: auto; -webkit-hyphens: auto; hyphenate-limit-chars: 10 4 4; }
+    .lede::first-letter {
+      float: left;
+      margin: .1em .1em 0 0;
+      font: 400 4.1em/.78 var(--serif);
+      color: var(--sienna);
+    }
+    @supports (initial-letter: 3) or (-webkit-initial-letter: 3) {
+      .lede::first-letter {
+        float: none;
+        margin: 0 .14em 0 0;
+        font-size: 1em;
+        line-height: inherit;
+        -webkit-initial-letter: 3;
+        initial-letter: 3;
+      }
+    }
+
+    /* ---------- Attend / contribute ---------- */
+    .cta-grid { flex: none; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 5mm; padding-bottom: 8mm; }
+    .cta-card { display: flex; flex-direction: column; padding: 6mm 6.5mm; }
+    .cta-attend { background: var(--lilac); }
+    .cta-contribute { background: var(--sky); }
+    .cta-card h2 { margin: 0 0 2.5mm; font: 400 16.5pt/1.08 var(--serif); letter-spacing: -.02em; }
+    .cta-card > p { font-size: 8pt; line-height: 1.55; }
+    .cta-foot { display: flex; align-items: flex-end; justify-content: space-between; gap: 4mm; margin-top: auto; padding-top: 4mm; }
+    .button {
+      display: inline-flex;
+      align-items: center;
+      gap: 3mm;
+      padding: 2.6mm 3.6mm;
+      background: var(--ox-blue);
+      color: #fff;
+      font: 500 8.5pt/1.2 var(--sans);
+      white-space: nowrap;
+    }
+    .cta-note { margin-top: 1.5mm; font-size: 7.5pt; line-height: 1.4; color: var(--ink-2); }
+    .qr { display: block; flex: none; width: 17.5mm; height: 17.5mm; padding: 1.6mm; background: #fff; }
+    .qr svg { display: block; width: 100%; height: 100%; }
+
+    /* ---------- Footer ---------- */
+    .site-footer { flex: none; background: var(--ox-blue); color: #fff; }
+    .footer-top {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto auto auto;
+      align-items: start;
+      gap: 9mm;
+      padding-block: 6mm;
+    }
+    .footer-top p { font-size: 8pt; line-height: 1.5; color: var(--on-dark-2); }
+    .footer-top .eyebrow { margin-bottom: .8mm; color: #fff; }
+    .footer-top .footer-name { font: 400 12.5pt/1.25 var(--serif); color: #fff; }
+    .footer-mark { font: 400 17pt/1 var(--serif); letter-spacing: -.045em; color: #fff; }
+  </style>
+</head>
+<body>
+  <article class="sheet">
+    <header class="hero">
+      <img src="assets/venue-exterior.jpg" alt="" width="1500" height="1000">
+      <div class="wrap hero-inner">
+        <div class="hero-top">
+          <span class="wordmark">OxSAS</span>
+          <ul class="hero-chips" aria-label="Key details">
+            <li>8–9 April 2027</li>
+            <li>Worcester College, Oxford</li>
+          </ul>
+        </div>
+        <h1 class="hero-title"><span>Oxford Workshop on Agent Safety, Alignment &amp;&nbsp;Security</span></h1>
+        <p class="hero-sub"><span>Two days of talks, discussion, and frontier research on the present and future of AI safety, alignment and security.</span></p>
+      </div>
+    </header>
+
+    <section class="endorsements" aria-label="Event endorsements">
+      <div class="wrap endorse-inner">
+        <p class="eyebrow">Endorsed by</p>
+        <ul class="partner-row">
+          <li><img src="assets/oxford-logo.jpg" alt="University of Oxford"></li>
+          <li><img src="assets/bold-logo.svg" alt="BOLD Lab"></li>
+          <li><img src="assets/sofair-logo.webp" alt="SOFAIR Lab"></li>
+          <li><img src="assets/aisi-logo.svg" alt="AI Security Institute (AISI)"></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="wrap about" aria-labelledby="about-title">
+      <h2 class="display" id="about-title">The consequences of unsafe AI are no longer hypothetical.</h2>
+      <div class="about-grid">
+        <figure class="framed"><img src="assets/auditorium.jpg" alt="The auditorium of the Sultan Nazrin Shah Centre, Worcester College" width="2100" height="1400"></figure>
+        <p class="lede">Recent advances in AI have produced agents with increasingly rich, surprising and human (or superhuman) capabilities. Simultaneously, these capabilities pose critical safety risks, in the form of autonomous systems making decisions without proper oversight. These concerns are highlighted by recent security incidents caused by the proliferation of agent swarms. This workshop aims to bring together technical AI experts across the UK and the world, to discuss the challenges associated with making AI safe, secure and aligned.</p>
+      </div>
+    </section>
+
+    <section class="wrap cta-grid" aria-label="Join us in Oxford">
+      <div class="cta-card cta-attend">
+        <h2>Interested in attending?</h2>
+        <p>If you are working on the safety, alignment, or security of AI agents and would like to attend the event, please fill out the application form. We aim to invite a range of students, academics, grant makers, government staff, and industry professionals across different career stages. We also have limited funding support for transportation and accommodation. The venue is limited to 100&nbsp;attendees.</p>
+        <div class="cta-foot">
+          <div>
+            <a class="button" href="https://forms.gle/S3A6YgKy3JvNqMYe7">Apply for an Invitation <span aria-hidden="true">↗</span></a>
+            <p class="cta-note"><a href="https://forms.gle/S3A6YgKy3JvNqMYe7">forms.gle/S3A6YgKy3JvNqMYe7</a></p>
+          </div>
+          <a class="qr" href="https://forms.gle/S3A6YgKy3JvNqMYe7" aria-label="QR code for the application form"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 29 29" shape-rendering="crispEdges"><path stroke="#002147" d="M0 0.5h7m1 0h4m2 0h3m2 0h1m2 0h7m-29 1h1m5 0h1m1 0h2m1 0h2m5 0h3m1 0h1m5 0h1m-29 1h1m1 0h3m1 0h1m1 0h5m2 0h2m3 0h1m1 0h1m1 0h3m1 0h1m-29 1h1m1 0h3m1 0h1m2 0h1m1 0h1m4 0h2m4 0h1m1 0h3m1 0h1m-29 1h1m1 0h3m1 0h1m1 0h3m3 0h2m1 0h4m1 0h1m1 0h3m1 0h1m-29 1h1m5 0h1m2 0h1m1 0h2m7 0h1m1 0h1m5 0h1m-29 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-20 1h2m1 0h2m1 0h2m2 0h2m-21 1h1m2 0h7m3 0h1m1 0h1m3 0h1m1 0h1m2 0h1m1 0h3m-27 1h1m2 0h1m2 0h4m1 0h1m1 0h4m2 0h1m1 0h2m1 0h2m-27 1h1m1 0h2m1 0h1m1 0h2m1 0h1m1 0h1m1 0h2m1 0h1m2 0h1m2 0h1m1 0h1m-27 1h1m1 0h1m1 0h1m3 0h1m2 0h3m3 0h1m1 0h1m1 0h1m3 0h1m2 0h1m-29 1h2m2 0h7m1 0h2m1 0h2m2 0h1m1 0h3m4 0h1m-28 1h2m1 0h2m1 0h1m1 0h1m3 0h5m2 0h1m1 0h7m-27 1h2m2 0h8m1 0h1m2 0h3m5 0h1m1 0h1m-26 1h1m7 0h1m4 0h1m2 0h2m3 0h1m1 0h1m1 0h1m-28 1h2m2 0h3m2 0h1m1 0h1m1 0h1m1 0h1m1 0h1m6 0h1m-26 1h1m4 0h1m1 0h1m1 0h1m2 0h3m2 0h1m2 0h1m3 0h1m1 0h2m-28 1h2m1 0h1m2 0h3m6 0h1m2 0h2m2 0h1m2 0h1m2 0h1m-29 1h3m4 0h1m1 0h1m2 0h1m1 0h1m1 0h1m4 0h3m1 0h2m-27 1h2m1 0h4m1 0h3m2 0h2m1 0h1m3 0h8m-20 1h1m2 0h2m1 0h1m2 0h2m1 0h1m3 0h2m-26 1h7m1 0h2m1 0h2m1 0h3m1 0h3m1 0h1m1 0h2m-26 1h1m5 0h1m1 0h5m1 0h1m1 0h3m1 0h1m3 0h1m2 0h1m-28 1h1m1 0h3m1 0h1m1 0h2m1 0h1m1 0h3m3 0h7m1 0h2m-29 1h1m1 0h3m1 0h1m1 0h2m1 0h2m2 0h2m3 0h2m6 0h1m-29 1h1m1 0h3m1 0h1m3 0h1m2 0h1m1 0h3m3 0h1m1 0h2m1 0h3m-29 1h1m5 0h1m2 0h1m2 0h2m1 0h1m2 0h1m2 0h1m3 0h2m1 0h1m-29 1h7m1 0h2m3 0h2m2 0h1m1 0h3m2 0h1"/></svg></a>
+        </div>
+      </div>
+      <div class="cta-card cta-contribute">
+        <h2>Call for Submissions</h2>
+        <p>Contribute to the discussion by submitting an extended abstract. We are accepting 3 to 5 page manuscripts on technical work that addresses safety, alignment, or security problems in agentic AI systems. The best submitted work will be accepted for presentation at the workshop during designated poster sessions. Each accepted paper will get one workshop invitation.</p>
+        <div class="cta-foot">
+          <div>
+            <span class="button">Call for Papers</span>
+            <p class="cta-note">Submission topics, formats and deadlines to be announced.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="site-footer">
+      <div class="wrap footer-top">
+        <p class="footer-name">Oxford Workshop on Agent Safety, Alignment and Security</p>
+        <div><p class="eyebrow">When</p><p>Thursday 8 &amp; Friday 9 April 2027</p></div>
+        <div><p class="eyebrow">Where</p><p>Sultan Nazrin Shah Centre<br>Worcester College, Oxford</p></div>
+        <span class="footer-mark">OxSAS</span>
+      </div>
+    </footer>
+  </article>
+</body>
+</html>
