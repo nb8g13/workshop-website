@@ -160,7 +160,7 @@ button { font: inherit; color: inherit; cursor: pointer; -webkit-tap-highlight-c
 .endorsements { background: #fff; border-bottom: 1px solid var(--rule); }
 .endorse-inner { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 48px; padding-block: 28px; }
 .endorsements .eyebrow { margin: 0; }
-.partner-row { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); margin: 0; padding: 0; list-style: none; }
+.partner-row { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); margin: 0; padding: 0; list-style: none; }
 .partner-row li { display: flex; align-items: center; justify-content: center; height: 76px; padding-inline: 16px; border-left: 1px solid var(--rule); }
 .partner-logo { display: block; width: 100%; max-width: 172px; height: 52px; object-fit: contain; }
 
@@ -394,6 +394,7 @@ dialog h2 { margin: 0; font: 400 34px/1.1 var(--serif); letter-spacing: -.02em; 
   .partner-row li { height: 72px; }
   .partner-row li:nth-child(odd) { border-left: 0; }
   .partner-row li:nth-child(n+3) { border-top: 1px solid var(--rule); }
+  .partner-row li:last-child:nth-child(odd) { grid-column: 1 / -1; }
   .section-head { grid-template-columns: minmax(0, 1fr); align-items: start; }
   .about-grid { grid-template-columns: minmax(0, 1fr); }
   .framed { max-width: 520px; }
