@@ -16,7 +16,7 @@ Endorser artwork supplied or explicitly selected by the organiser:
 - `bold-logo.svg`: https://bold-lab.ai/bold_full_vector_logo.svg
 - `sofair-logo.webp`: https://www.sofair.uk/__l5e/assets-v1/6f698c03-b142-4a3a-bcec-548458b1c218/sofair-logo-plain.png (the server delivers WebP despite the URL suffix).
 - `aisi-logo.svg`: https://cdn.prod.website-files.com/663bd486c5e4c81588db7a1d/663bd707cb0214d8b72951b5_5a103bfcb506b52b4e099f3dc675c649_AISI%20Logo%20Colour%20Dark.svg
-- `ellis-logo.webp`: [Official ELLIS wordmark](https://ellis.eu/img/containers/assets/logos/ellis_logo.png/5fb0f91c0fefeaead3bb52c4fe7f9dff/ellis_logo.webp).
+- `ellis-logo.png`: ELLIS / University of Oxford lockup supplied by the organiser. Original transparent PNG retained, displayed on Oxford blue to preserve its white artwork.
 
 Original logo files are preserved. Logos are displayed in their original colours on a white endorsement band.
 
