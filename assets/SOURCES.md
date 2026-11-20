@@ -22,7 +22,9 @@ Original logo files are preserved. Logos are displayed in their original colours
 
  Brand references: [Oxford brand guidelines](https://www.ox.ac.uk/about/the-university/brand/guidelines). Fonts: Roboto and Noto Serif via Google Fonts.
 
-- `auditorium.jpg`: Sultan Nazrin Shah Centre auditorium, [Worcester College supplied photograph](https://www.worc.ox.ac.uk/wp-content/uploads/2023/11/Nazrin-Shah-Auditorium-1-2100x1400.jpg), selected by the organiser. Used in the homepage "About the workshop" section.
+- `auditorium.jpg`: Sultan Nazrin Shah Centre auditorium, [Worcester College supplied photograph](https://www.worc.ox.ac.uk/wp-content/uploads/2023/11/Nazrin-Shah-Auditorium-1-2100x1400.jpg), selected by the organiser. Used on the flyer (previously the homepage "About" photo).
+
+- `worcester-quad.jpg`: Worcester College main quadrangle with the medieval cottages, by Ben Rudiak-Gould (2008), [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Worcester_College,_Oxford_2008-07-12_19-32.jpg), released into the **public domain** (no attribution required). Resized to 1600px. Used in the homepage "About" section.
 
 - `dinner-hall.jpg`: [Worcester College dining hall photograph](https://www.worc.ox.ac.uk/wp-content/uploads/2023/12/27-hall-in-2015.jpg), selected by the organiser. Displayed with a responsive CSS crop; original image retained.
 
