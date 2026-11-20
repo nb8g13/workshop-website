@@ -118,10 +118,10 @@
 
     /* ---------- Endorsements ---------- */
     .endorsements { flex: none; background: #fff; border-bottom: 1px solid var(--rule); }
-    .endorse-inner { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 8mm; padding-block: 3.5mm; }
-    .partner-row { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); margin: 0; padding: 0; list-style: none; }
-    .partner-row li { display: flex; align-items: center; justify-content: center; height: 12mm; padding-inline: 3.5mm; border-left: 1px solid var(--rule); }
-    .partner-row img { display: block; width: 100%; max-width: 32mm; height: 8.5mm; object-fit: contain; }
+    .endorse-inner { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 6mm; padding-block: 3.5mm; }
+    .partner-row { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); margin: 0; padding: 0; list-style: none; }
+    .partner-row li { display: flex; align-items: center; justify-content: center; height: 12mm; padding-inline: 3mm; border-left: 1px solid var(--rule); }
+    .partner-row img { display: block; width: 100%; max-width: 28mm; height: 8.5mm; object-fit: contain; }
 
     /* ---------- About ---------- */
     .about { flex: 1; display: flex; flex-direction: column; justify-content: center; padding-block: 5mm 7mm; }
@@ -138,7 +138,7 @@
       width: 100%;
       height: 100%;
       object-fit: cover;
-      object-position: 55% 62%;
+      object-position: 50% 58%;
       box-shadow: 3mm 3mm 0 var(--peach);
     }
     .lede { font-size: 9pt; line-height: 1.58; text-align: justify; hyphens: auto; -webkit-hyphens: auto; hyphenate-limit-chars: 10 4 4; }
@@ -221,6 +221,7 @@
           <li><img src="assets/bold-logo.svg" alt="BOLD Lab"></li>
           <li><img src="assets/sofair-logo.webp" alt="SOFAIR Lab"></li>
           <li><img src="assets/aisi-logo.svg" alt="AI Security Institute (AISI)"></li>
+          <li><img src="assets/ellis-logo.webp" alt="European Laboratory for Learning and Intelligent Systems (ELLIS)"></li>
         </ul>
       </div>
     </section>
@@ -228,7 +229,7 @@
     <section class="wrap about" aria-labelledby="about-title">
       <h2 class="display" id="about-title">The consequences of unsafe AI are no longer hypothetical.</h2>
       <div class="about-grid">
-        <figure class="framed"><img src="assets/auditorium.jpg" alt="The auditorium of the Sultan Nazrin Shah Centre, Worcester College" width="2100" height="1400"></figure>
+        <figure class="framed"><img src="assets/worcester-quad.jpg" alt="Worcester College's main quadrangle: the classical eighteenth-century main building beside the row of medieval stone cottages" width="1600" height="1200"></figure>
         <p class="lede">Recent advances in AI have produced agents with increasingly rich, surprising and human (or superhuman) capabilities. Simultaneously, these capabilities pose existential safety risks, in the form of autonomous systems making decisions without proper oversight. These concerns are highlighted by recent security incidents caused by the proliferation of agent swarms. This workshop aims to bring together technical AI experts across the UK and the world, to discuss the challenges associated with making AI safe, secure and aligned.</p>
       </div>
     </section>
