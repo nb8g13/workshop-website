@@ -2,7 +2,7 @@
 
 Run with a local server at http://127.0.0.1:8000 and Playwright installed.
 """
-from playwright.sync_api import sync_playwright
+from playwright.sync_api import sync_playwright, expect
 
 BASE = "http://127.0.0.1:8000"
 TBA = "We are in the process of finalising speakers, who will be announced closer to the workshop start date."
@@ -32,7 +32,7 @@ with sync_playwright() as p:
     nav = page.get_by_role("navigation", name="Main navigation")
     assert nav.get_by_role("link").all_text_contents() == ["Speakers", "CFP", "Getting Here", "Organisers"]
     assert nav.locator('a[href="schedule.html"]').is_hidden()
-    assert nav.locator("[aria-disabled=true]").count() == 3
+    assert nav.locator("[aria-disabled=true]").count() == 2
     assert page.locator("#schedule, .session").count() == 0
     nav.get_by_role("link", name="Speakers", exact=True).click()
     assert page.url.endswith("#speakers")
@@ -52,6 +52,40 @@ with sync_playwright() as p:
     page.set_viewport_size({"width": 390, "height": 844})
     page.screenshot(path="/private/tmp/oxsas-mobile.png", full_page=True)
     page.set_viewport_size({"width": 1440, "height": 1000})
+
+    # Organisers: accessible affiliation reveal and a circular portrait.
+    page.get_by_role("navigation").get_by_role("link", name="Organisers", exact=True).click()
+    assert page.url.endswith("/organisers.html")
+    assert page.get_by_role("heading", name="Core Organising Team").is_visible()
+    assert page.locator(".organiser-name").all_text_contents() == ["Nick Bishop"]
+    portrait = page.locator("[data-organiser]")
+    affiliation = page.locator("#nick-bishop-affiliation")
+    assert affiliation.text_content().strip() == "University of Oxford"
+    expect(affiliation).not_to_be_visible()
+    check_images_and_overflow(page, "organisers")
+    portrait.screenshot(path="/private/tmp/oxsas-nick-profile.png")
+    portrait.hover()
+    expect(portrait).to_have_attribute("aria-expanded", "true")
+    expect(affiliation).to_be_visible()
+    page.get_by_role("heading", name="Organisers", exact=True).hover()
+    expect(affiliation).not_to_be_visible()
+    page.keyboard.press("Tab")
+    portrait.focus()
+    expect(affiliation).to_be_visible()
+    portrait.press("Escape")
+    expect(affiliation).not_to_be_visible()
+    page.screenshot(path="/private/tmp/oxsas-organisers-desktop.png", full_page=True)
+    touch_page = browser.new_page(viewport={"width": 390, "height": 844}, is_mobile=True, has_touch=True)
+    assert touch_page.goto(f"{BASE}/organisers.html").status == 200
+    touch_portrait = touch_page.locator("[data-organiser]")
+    touch_portrait.tap()
+    expect(touch_portrait).to_have_attribute("aria-expanded", "true")
+    expect(touch_page.locator(".organiser-affiliation")).to_be_visible()
+    touch_portrait.tap()
+    expect(touch_portrait).to_have_attribute("aria-expanded", "false")
+    expect(touch_page.locator(".organiser-affiliation")).not_to_be_visible()
+    touch_page.screenshot(path="/private/tmp/oxsas-organisers-mobile.png", full_page=True)
+    touch_page.close()
 
     # Schedule page: reachable by URL, kept out of search results.
     assert page.goto(f"{BASE}/schedule.html").status == 200

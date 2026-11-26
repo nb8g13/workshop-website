@@ -22,3 +22,7 @@ Run `python3 scripts/build.py`. The generated `dist/` directory is ready for sta
 - `assets/`: photography and speaker placeholder; see `assets/SOURCES.md` for image credits.
 
 Speakers, contact details, and the paper submission link remain to be confirmed. Thursday and Friday have separate schedules; Friday finishes with closing remarks at 16:10.
+
+## Organisers
+
+`organisers.html` contains the Core Organising Team. Add a card per person and keep named portrait files in `assets/organisers/` (for example, `nick-bishop.jpg`). Images are resized for web delivery; per-person `--portrait-scale`, `--portrait-origin`, and `--portrait-position` settings control the circular crop without altering the photo. Affiliations appear on hover, keyboard focus, or a tap.

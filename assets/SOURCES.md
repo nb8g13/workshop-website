@@ -35,3 +35,5 @@ Original logo files are preserved. Logos are displayed in their original colours
 - `venue-architecture.jpg`: [Sultan Nazrin Shah Centre, New Oxford Architecture](https://newoxfordarchitecture.com/wp-content/uploads/2018/11/sultan-nazrin-shah-1.jpg), selected by the organiser; the previous hero background (not currently used).
 
 - `idai-logo.svg`: IDAI logo supplied by the organiser (`idai_logo.svg`); original vector artwork retained.
+
+- `organisers/nick-bishop.jpg`: portrait supplied by Nick Bishop (`nick_portrait.jpeg`), resized for web delivery. The circular face-centred crop is set per person in `organisers.html`, preserving the full resized photograph.
