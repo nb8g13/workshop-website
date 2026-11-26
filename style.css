@@ -458,7 +458,6 @@ dialog h2 { margin: 0; font: 400 34px/1.1 var(--serif); letter-spacing: -.02em; 
 .partner-row a:focus-visible { outline: 2px solid var(--ox-blue); outline-offset: 5px; }
 
 /* ---------- Organisers: add one card and named portrait per person ---------- */
-.page-organisers .wordmark, .page-organisers .header-nav a { box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .35); }
 .team-title { margin: 0 0 48px; font: 400 clamp(32px, 3.5vw, 48px)/1.12 var(--serif); letter-spacing: -.02em; }
 .organiser-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 48px 32px; }
 .organiser-card { text-align: center; }
