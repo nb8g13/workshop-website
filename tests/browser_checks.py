@@ -54,39 +54,27 @@ with sync_playwright() as p:
     page.screenshot(path="/private/tmp/oxsas-mobile.png", full_page=True)
     page.set_viewport_size({"width": 1440, "height": 1000})
 
-    # Organisers: accessible affiliation reveal and a circular portrait.
+    # Organisers: rectangular portraits and always-visible details.
     page.get_by_role("navigation").get_by_role("link", name="Organisers", exact=True).click()
     assert page.url.endswith("/organisers.html")
     assert page.locator(".hero-media img").get_attribute("src") == "assets/college-grounds.jpg"
     assert page.get_by_role("heading", name="Core Organising Team").is_visible()
     assert page.locator(".organiser-name").all_text_contents() == ["Nick Bishop"]
-    portrait = page.locator("[data-organiser]")
-    affiliation = page.locator("#nick-bishop-affiliation")
-    assert affiliation.locator(".organiser-institution").text_content().strip() == "University of Oxford"
-    assert page.locator(".organiser-card > .organiser-name").count() == 0
-    expect(affiliation).not_to_be_visible()
+    expect(page.locator(".organiser-name")).to_be_visible()
+    expect(page.locator(".organiser-institution")).to_have_text("University of Oxford")
+    expect(page.locator(".organiser-institution")).to_be_visible()
+    assert page.locator("[data-organiser], .organiser-affiliation, .organiser-card button").count() == 0
+    assert page.locator(".organiser-grid").evaluate("el => getComputedStyle(el).gridTemplateColumns.split(' ').length") == 5
     check_images_and_overflow(page, "organisers")
+    portrait = page.locator(".organiser-portrait")
+    assert portrait.evaluate("el => getComputedStyle(el).borderRadius") == "0px"
     portrait.screenshot(path="/private/tmp/oxsas-nick-profile.png")
-    portrait.hover()
-    expect(portrait).to_have_attribute("aria-expanded", "true")
-    expect(affiliation).to_be_visible()
-    page.get_by_role("heading", name="Organisers", exact=True).hover()
-    expect(affiliation).not_to_be_visible()
-    page.keyboard.press("Tab")
-    portrait.focus()
-    expect(affiliation).to_be_visible()
-    portrait.press("Escape")
-    expect(affiliation).not_to_be_visible()
     page.screenshot(path="/private/tmp/oxsas-organisers-desktop.png", full_page=True)
     touch_page = browser.new_page(viewport={"width": 390, "height": 844}, is_mobile=True, has_touch=True)
     assert touch_page.goto(f"{BASE}/organisers.html").status == 200
-    touch_portrait = touch_page.locator("[data-organiser]")
-    touch_portrait.tap()
-    expect(touch_portrait).to_have_attribute("aria-expanded", "true")
-    expect(touch_page.locator(".organiser-affiliation")).to_be_visible()
-    touch_portrait.tap()
-    expect(touch_portrait).to_have_attribute("aria-expanded", "false")
-    expect(touch_page.locator(".organiser-affiliation")).not_to_be_visible()
+    expect(touch_page.locator(".organiser-name")).to_be_visible()
+    expect(touch_page.locator(".organiser-institution")).to_be_visible()
+    assert touch_page.locator(".organiser-grid").evaluate("el => getComputedStyle(el).gridTemplateColumns.split(' ').length") == 2
     touch_page.screenshot(path="/private/tmp/oxsas-organisers-mobile.png", full_page=True)
     touch_page.close()
 

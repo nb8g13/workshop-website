@@ -84,14 +84,3 @@ if(dialog){
   document.querySelectorAll('.close-dialog,.close-button').forEach(button=>button.addEventListener('click',()=>dialog.close()));
   dialog.addEventListener('click',e=>{const r=dialog.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)dialog.close();});
 }
-
-/* ---------- Organiser affiliations: hover, keyboard focus, and touch ---------- */
-document.querySelectorAll('[data-organiser]').forEach(portrait=>{
-  const reveal=value=>portrait.setAttribute('aria-expanded',String(value));
-  portrait.addEventListener('pointerenter',event=>{if(event.pointerType!=='touch')reveal(true);});
-  portrait.addEventListener('pointerleave',()=>{if(document.activeElement!==portrait)reveal(false);});
-  portrait.addEventListener('focus',()=>{if(portrait.matches(':focus-visible'))reveal(true);});
-  portrait.addEventListener('blur',()=>reveal(false));
-  portrait.addEventListener('click',()=>reveal(portrait.getAttribute('aria-expanded')!=='true'));
-  portrait.addEventListener('keydown',event=>{if(event.key==='Escape')reveal(false);});
-});

@@ -36,6 +36,6 @@ Original logo files are preserved. Logos are displayed in their original colours
 
 - `idai-logo.svg`: IDAI logo supplied by the organiser (`idai_logo.svg`); original vector artwork retained.
 
-- `organisers/nick-bishop.jpg`: portrait supplied by Nick Bishop (`nick_portrait.jpeg`), resized for web delivery. The circular face-centred crop is set per person in `organisers.html`, preserving the full resized photograph.
+- `organisers/nick-bishop.jpg`: portrait supplied by Nick Bishop (`nick_portrait.jpeg`), resized for web delivery. The rectangular face-centred crop is set per person in `organisers.html`, preserving the full resized photograph.
 
 - `college-grounds.jpg`: [Worcester College grounds and lake](https://www.worc.ox.ac.uk/wp-content/uploads/2024/06/PXL_20231117_132058116-2100x1181.jpg), selected by the organiser for the Organisers page hero only.

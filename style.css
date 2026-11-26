@@ -459,22 +459,18 @@ dialog h2 { margin: 0; font: 400 34px/1.1 var(--serif); letter-spacing: -.02em; 
 
 /* ---------- Organisers: add one card and named portrait per person ---------- */
 .team-title { margin: 0 0 48px; font: 400 clamp(32px, 3.5vw, 48px)/1.12 var(--serif); letter-spacing: -.02em; }
-.organiser-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 48px 32px; }
-.organiser-card { text-align: center; }
-.organiser-portrait { position: relative; display: block; width: min(100%, 240px); aspect-ratio: 1; margin-inline: auto; padding: 0; border: 0; border-radius: 50%; overflow: hidden; background: var(--stone); }
+.organiser-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 48px 24px; }
+.organiser-card { text-align: left; }
+.organiser-portrait { display: block; width: 100%; aspect-ratio: 1.1; overflow: hidden; background: var(--stone); }
 .organiser-portrait img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: var(--portrait-position, center); transform: scale(var(--portrait-scale, 1)); transform-origin: var(--portrait-origin, center); }
-.organiser-affiliation { position: absolute; inset: 0; display: flex; flex-direction: column; gap: 8px; align-items: center; justify-content: center; padding: 28px; background: rgba(0, 33, 71, .84); color: white; font: 500 17px/1.5 var(--sans); opacity: 0; visibility: hidden; transition: opacity .18s, visibility .18s; }
-.organiser-portrait[aria-expanded=true] .organiser-affiliation { opacity: 1; visibility: visible; }
-.organiser-portrait:focus-visible { outline: 3px solid var(--royal); outline-offset: 6px; }
-.organiser-name { display: block; margin: 0; font: 400 27px/1.2 var(--serif); letter-spacing: -.01em; }
+.organiser-name { margin: 24px 0 8px; font: 400 27px/1.2 var(--serif); letter-spacing: -.01em; }
+.organiser-institution { margin: 0; color: var(--ink-2); font: 400 16px/1.5 var(--sans); }
 @media (max-width: 1000px) { .organiser-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 @media (max-width: 640px) {
   .organiser-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px 22px; }
-  .organiser-name { font-size: 23px; }
-  .organiser-affiliation { padding: 14px; font-size: 16px; }
+  .organiser-name { margin-top: 18px; font-size: 23px; }
 }
 @media (max-width: 380px) { .organiser-grid { grid-template-columns: minmax(0, 1fr); } }
-@media (prefers-reduced-motion: reduce) { .organiser-affiliation { transition: none; } }
 
 /* The organisers share the homepage hero treatment with their own grounds photo. */
 .page-organisers .hero { --lawn-crop: 0px; min-height: clamp(420px, 42vw, 640px); }

@@ -25,4 +25,4 @@ Speakers, contact details, and the paper submission link remain to be confirmed.
 
 ## Organisers
 
-`organisers.html` contains the Core Organising Team. Add a card per person and keep named portrait files in `assets/organisers/` (for example, `nick-bishop.jpg`). Images are resized for web delivery; per-person `--portrait-scale`, `--portrait-origin`, and `--portrait-position` settings control the circular crop without altering the photo. Names and affiliations appear together over the portrait on hover, keyboard focus, or a tap.
+`organisers.html` contains the Core Organising Team. Add a card per person and keep named portrait files in `assets/organisers/` (for example, `nick-bishop.jpg`). Images are resized for web delivery; per-person `--portrait-scale`, `--portrait-origin`, and `--portrait-position` settings control the rectangular crop without altering the photo. Names and affiliations are always visible beneath each portrait. The grid has five columns on desktop and adapts to smaller screens.
