@@ -39,3 +39,5 @@ Original logo files are preserved. Logos are displayed in their original colours
 - `organisers/nick-bishop.jpg`: portrait supplied by Nick Bishop (`nick_portrait.jpeg`), resized for web delivery. The rectangular face-centred crop is set per person in `organisers.html`, preserving the full resized photograph.
 
 - `college-grounds.jpg`: [Worcester College grounds and lake](https://www.worc.ox.ac.uk/wp-content/uploads/2024/06/PXL_20231117_132058116-2100x1181.jpg), selected by the organiser for the Organisers page hero only.
+
+- `organisers/david-hyland.jpg`: portrait supplied by the organiser (`david.JPG`), displayed with a centred rectangular crop.
