@@ -476,3 +476,13 @@ dialog h2 { margin: 0; font: 400 34px/1.1 var(--serif); letter-spacing: -.02em; 
 }
 @media (max-width: 380px) { .organiser-grid { grid-template-columns: minmax(0, 1fr); } }
 @media (prefers-reduced-motion: reduce) { .organiser-affiliation { transition: none; } }
+
+/* The organisers share the homepage hero treatment with their own grounds photo. */
+.page-organisers .hero { --lawn-crop: 0px; min-height: clamp(420px, 42vw, 640px); }
+.page-organisers .hero-media { position: relative; overflow: hidden; }
+.page-organisers .hero-media img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 55%; }
+.page-organisers .hero-inner { position: relative; z-index: 1; padding-block: clamp(136px, 11vw, 176px) 72px; }
+@media (max-width: 640px) {
+  .page-organisers .hero-inner { padding-block: 176px 64px; }
+  .page-organisers .hero-media img { object-position: 42% center; }
+}

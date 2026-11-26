@@ -28,6 +28,7 @@ with sync_playwright() as p:
 
     # Homepage: speakers replace the schedule, which is unlisted in the navigation.
     assert page.goto(BASE).status == 200
+    assert page.locator(".hero-media img").get_attribute("src") == "assets/venue-exterior.jpg"
     assert page.locator(".partner-row a").evaluate_all("links => links.map(link => link.getAttribute('href'))") == ["https://www.cs.ox.ac.uk", "https://bold-lab.ai", "https://www.sofair.uk", "https://www.ellis.ox.ac.uk", "https://decentralized-ai.org"]
     nav = page.get_by_role("navigation", name="Main navigation")
     assert nav.get_by_role("link").all_text_contents() == ["Speakers", "CFP", "Getting Here", "Organisers"]
@@ -56,6 +57,7 @@ with sync_playwright() as p:
     # Organisers: accessible affiliation reveal and a circular portrait.
     page.get_by_role("navigation").get_by_role("link", name="Organisers", exact=True).click()
     assert page.url.endswith("/organisers.html")
+    assert page.locator(".hero-media img").get_attribute("src") == "assets/college-grounds.jpg"
     assert page.get_by_role("heading", name="Core Organising Team").is_visible()
     assert page.locator(".organiser-name").all_text_contents() == ["Nick Bishop"]
     portrait = page.locator("[data-organiser]")

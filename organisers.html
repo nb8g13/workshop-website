@@ -9,6 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300..600;1,6..72,300..600&amp;family=Roboto:wght@400..700&amp;display=swap" rel="stylesheet">
+  <link rel="preload" as="image" href="assets/college-grounds.jpg">
   <link rel="stylesheet" href="style.css">
   <script src="app.js" defer></script>
 </head>
@@ -29,9 +30,12 @@
   </header>
 
   <main id="main">
-    <section class="page-hero" aria-labelledby="organisers-title">
-      <div class="container">
-        <h1 class="display" id="organisers-title">Organisers</h1>
+    <section class="hero" aria-labelledby="organisers-title">
+      <figure class="hero-media">
+        <img src="assets/college-grounds.jpg" alt="Autumn trees and a stone gateway beside the lake in Worcester College grounds" width="2100" height="1181" fetchpriority="high">
+      </figure>
+      <div class="container hero-inner">
+        <h1 class="hero-title" id="organisers-title"><span>Organisers</span></h1>
       </div>
     </section>
     <section class="section organising-team" aria-labelledby="core-team-title">
