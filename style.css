@@ -464,10 +464,10 @@ dialog h2 { margin: 0; font: 400 34px/1.1 var(--serif); letter-spacing: -.02em; 
 .organiser-card { text-align: center; }
 .organiser-portrait { position: relative; display: block; width: min(100%, 240px); aspect-ratio: 1; margin-inline: auto; padding: 0; border: 0; border-radius: 50%; overflow: hidden; background: var(--stone); }
 .organiser-portrait img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: var(--portrait-position, center); transform: scale(var(--portrait-scale, 1)); transform-origin: var(--portrait-origin, center); }
-.organiser-affiliation { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; padding: 28px; background: rgba(0, 33, 71, .84); color: white; font: 500 17px/1.5 var(--sans); opacity: 0; visibility: hidden; transition: opacity .18s, visibility .18s; }
+.organiser-affiliation { position: absolute; inset: 0; display: flex; flex-direction: column; gap: 8px; align-items: center; justify-content: center; padding: 28px; background: rgba(0, 33, 71, .84); color: white; font: 500 17px/1.5 var(--sans); opacity: 0; visibility: hidden; transition: opacity .18s, visibility .18s; }
 .organiser-portrait[aria-expanded=true] .organiser-affiliation { opacity: 1; visibility: visible; }
 .organiser-portrait:focus-visible { outline: 3px solid var(--royal); outline-offset: 6px; }
-.organiser-name { margin: 22px 0 0; font: 400 27px/1.2 var(--serif); letter-spacing: -.01em; }
+.organiser-name { display: block; margin: 0; font: 400 27px/1.2 var(--serif); letter-spacing: -.01em; }
 @media (max-width: 1000px) { .organiser-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 @media (max-width: 640px) {
   .organiser-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px 22px; }

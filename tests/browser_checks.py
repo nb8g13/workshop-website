@@ -60,7 +60,8 @@ with sync_playwright() as p:
     assert page.locator(".organiser-name").all_text_contents() == ["Nick Bishop"]
     portrait = page.locator("[data-organiser]")
     affiliation = page.locator("#nick-bishop-affiliation")
-    assert affiliation.text_content().strip() == "University of Oxford"
+    assert affiliation.locator(".organiser-institution").text_content().strip() == "University of Oxford"
+    assert page.locator(".organiser-card > .organiser-name").count() == 0
     expect(affiliation).not_to_be_visible()
     check_images_and_overflow(page, "organisers")
     portrait.screenshot(path="/private/tmp/oxsas-nick-profile.png")
