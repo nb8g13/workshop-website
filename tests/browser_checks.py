@@ -59,10 +59,10 @@ with sync_playwright() as p:
     assert page.url.endswith("/organisers.html")
     assert page.locator(".hero-media img").get_attribute("src") == "assets/college-grounds.jpg"
     assert page.get_by_role("heading", name="Core Organising Team").is_visible()
-    assert page.locator(".organiser-name").all_text_contents() == ["Nick Bishop", "David Hyland"]
+    assert page.locator(".organiser-name").all_text_contents() == ["Nick Bishop", "David Hyland", "Daniel Jarne Ornia"]
     expect(page.locator(".organiser-name").first).to_be_visible()
-    expect(page.locator(".organiser-name").nth(1)).to_be_visible()
-    expect(page.locator(".organiser-institution")).to_have_text(["University of Oxford", "University of Oxford"])
+    expect(page.locator(".organiser-name").last).to_be_visible()
+    expect(page.locator(".organiser-institution")).to_have_text(["University of Oxford"] * 3)
     expect(page.locator(".organiser-institution").first).to_be_visible()
     assert page.locator("[data-organiser], .organiser-affiliation, .organiser-card button").count() == 0
     assert page.locator(".organiser-grid").evaluate("el => getComputedStyle(el).gridTemplateColumns.split(' ').length") == 5
@@ -73,8 +73,8 @@ with sync_playwright() as p:
     page.screenshot(path="/private/tmp/oxsas-organisers-desktop.png", full_page=True)
     touch_page = browser.new_page(viewport={"width": 390, "height": 844}, is_mobile=True, has_touch=True)
     assert touch_page.goto(f"{BASE}/organisers.html").status == 200
-    expect(touch_page.locator(".organiser-name").nth(1)).to_be_visible()
-    expect(touch_page.locator(".organiser-institution").nth(1)).to_be_visible()
+    expect(touch_page.locator(".organiser-name").last).to_be_visible()
+    expect(touch_page.locator(".organiser-institution").last).to_be_visible()
     assert touch_page.locator(".organiser-grid").evaluate("el => getComputedStyle(el).gridTemplateColumns.split(' ').length") == 2
     touch_page.screenshot(path="/private/tmp/oxsas-organisers-mobile.png", full_page=True)
     touch_page.close()
