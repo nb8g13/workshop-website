@@ -28,6 +28,7 @@ with sync_playwright() as p:
 
     # Homepage: speakers replace the schedule, which is unlisted in the navigation.
     assert page.goto(BASE).status == 200
+    assert page.locator(".partner-row a").evaluate_all("links => links.map(link => link.getAttribute('href'))") == ["https://www.cs.ox.ac.uk", "https://bold-lab.ai", "https://www.sofair.uk", "https://www.ellis.ox.ac.uk", "https://decentralized-ai.org"]
     nav = page.get_by_role("navigation", name="Main navigation")
     assert nav.get_by_role("link").all_text_contents() == ["Speakers", "CFP", "Getting Here", "Organisers"]
     assert nav.locator('a[href="schedule.html"]').is_hidden()
