@@ -84,3 +84,17 @@ if(dialog){
   document.querySelectorAll('.close-dialog,.close-button').forEach(button=>button.addEventListener('click',()=>dialog.close()));
   dialog.addEventListener('click',e=>{const r=dialog.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)dialog.close();});
 }
+
+/* ---------- CFP countdowns: AoE day ends at noon UTC on the following day ---------- */
+const countdowns = document.querySelectorAll('[data-countdown]');
+if (countdowns.length) {
+  const updateCountdowns = () => {
+    const now = Date.now();
+    countdowns.forEach(timer => {
+      const minutes = Math.max(0, Math.ceil((Date.parse(timer.dataset.countdown) - now) / 60000));
+      timer.textContent = `${Math.floor(minutes / 1440)} days ${minutes % 1440} minutes`;
+    });
+  };
+  updateCountdowns();
+  setInterval(updateCountdowns, 1000);
+}

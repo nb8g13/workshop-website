@@ -491,3 +491,20 @@ dialog h2 { margin: 0; font: 400 34px/1.1 var(--serif); letter-spacing: -.02em; 
 }
 
 .page-cfp .hero-media img { object-position: center top; }
+
+/* CFP milestones and AoE countdowns. */
+.key-dates { padding-top: clamp(40px, 4vw, 56px); }
+.key-dates .team-title { margin-bottom: 24px; }
+.dates-note { margin: 0 0 32px; color: var(--ink-2); }
+.dates-table { width: 100%; border-collapse: collapse; text-align: left; }
+.dates-table th, .dates-table td { padding: 20px 24px 20px 0; border-bottom: 1px solid var(--stone); vertical-align: top; }
+.dates-table thead th { color: var(--ink-2); font-weight: 500; }
+.dates-table tbody th { font-weight: 500; }
+.dates-table th:last-child, .dates-table td:last-child { padding-right: 0; }
+.date-countdown { font-variant-numeric: tabular-nums; }
+@media (max-width: 640px) {
+  .dates-table { table-layout: fixed; }
+  .dates-table th, .dates-table td { padding: 16px 10px 16px 0; overflow-wrap: break-word; }
+  .dates-table th:first-child { width: 36%; }
+  .dates-table th:nth-child(2) { width: 34%; }
+}
