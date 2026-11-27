@@ -70,6 +70,13 @@ with sync_playwright() as p:
     expect(page.locator(".organiser-institution").first).to_be_visible()
     assert page.locator("[data-organiser], .organiser-affiliation, .organiser-card button").count() == 0
     assert page.locator(".organiser-grid").first.evaluate("el => getComputedStyle(el).gridTemplateColumns.split(' ').length") == 5
+    assert page.get_by_role("heading", name="Program Committee", exact=True).is_visible()
+    expect(page.locator(".program-committee p")).to_have_text("The PC will be disclosed after the review process concludes.")
+    from urllib.parse import urlparse, parse_qs
+    application = page.get_by_role("link", name="Apply for the Program Committee", exact=True)
+    email = urlparse(application.get_attribute("href"))
+    assert email.scheme == "mailto" and email.path == "nicholas.bishop@cs.ox.ac.uk"
+    assert parse_qs(email.query)["body"] == ["Hi,\n\nI would like to join the PC for OxSAS.\n\nKind Regards,\nNAME"]
     check_images_and_overflow(page, "organisers")
     # Names must fit on one line, including just above column breakpoints.
     page.evaluate("document.fonts.ready")

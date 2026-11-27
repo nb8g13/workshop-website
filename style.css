@@ -461,7 +461,10 @@ dialog h2 { margin: 0; font: 400 34px/1.1 var(--serif); letter-spacing: -.02em; 
 /* ---------- Organisers: add one card and named portrait per person ---------- */
 .page-organisers .organising-team { padding-top: clamp(40px, 4vw, 56px); padding-bottom: 72px; }
 .page-organisers .co-organising-team { padding-top: 0; padding-bottom: 72px; }
-.page-organisers .advisory-team { padding-top: 0; }
+.page-organisers .advisory-team { padding-top: 0; padding-bottom: 72px; }
+.page-organisers .program-committee { padding-top: 0; }
+.program-committee .team-title { margin-bottom: 24px; }
+.program-committee p { margin: 0 0 28px; }
 .team-title { margin: 0 0 48px; font: 400 clamp(32px, 3.5vw, 48px)/1.12 var(--serif); letter-spacing: -.02em; }
 .organiser-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 48px 24px; }
 .organiser-card { container-type: inline-size; text-align: left; }
