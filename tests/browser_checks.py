@@ -76,6 +76,7 @@ with sync_playwright() as p:
     application = page.get_by_role("link", name="Apply for the Program Committee", exact=True)
     email = urlparse(application.get_attribute("href"))
     assert email.scheme == "mailto" and email.path == "nicholas.bishop@cs.ox.ac.uk"
+    assert parse_qs(email.query)["subject"] == ["OxSAS PC Application"]
     assert parse_qs(email.query)["body"] == ["Hi,\n\nI would like to join the PC for OxSAS.\n\nKind Regards,\nNAME"]
     check_images_and_overflow(page, "organisers")
     # Names must fit on one line, including just above column breakpoints.
