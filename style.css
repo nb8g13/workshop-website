@@ -496,7 +496,7 @@ dialog h2 { margin: 0; font: 400 34px/1.1 var(--serif); letter-spacing: -.02em; 
 .key-dates { padding-top: clamp(40px, 4vw, 56px); }
 .key-dates .team-title { margin-bottom: 24px; }
 .cfp-resources { display: flex; flex-wrap: wrap; gap: 12px; width: fit-content; max-width: 100%; margin: 0 0 28px; }
-.cfp-resources .button { flex: 0 0 auto; min-width: 220px; justify-content: space-between; white-space: nowrap; }
+.cfp-resources .button { flex: 0 0 auto; white-space: nowrap; }
 .dates-table { width: 100%; border-collapse: collapse; text-align: left; }
 .dates-table th, .dates-table td { padding: 4px 24px 4px 0; border-bottom: 1px solid var(--stone); vertical-align: top; }
 .dates-table thead th { color: var(--ink-2); font-weight: 500; }
