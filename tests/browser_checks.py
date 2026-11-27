@@ -59,13 +59,15 @@ with sync_playwright() as p:
     assert page.url.endswith("/organisers.html")
     assert page.locator(".hero-media img").get_attribute("src") == "assets/college-grounds.jpg"
     assert page.get_by_role("heading", name="Core Organising Team").is_visible()
-    assert page.locator(".organiser-name").all_text_contents() == ["Nick Bishop", "David Hyland", "Daniel Jarne Ornia", "Michael Wooldridge", "Anisoara Calinescu"]
+    assert page.get_by_role("heading", name="Co-organisers", exact=True).is_visible()
+    assert page.locator(".co-organising-team .organiser-name").all_text_contents() == ["Emmanuele La Malfa"]
+    assert page.locator(".organiser-name").all_text_contents() == ["Nick Bishop", "David Hyland", "Daniel Jarne Ornia", "Michael Wooldridge", "Anisoara Calinescu", "Emmanuele La Malfa"]
     expect(page.locator(".organiser-name").first).to_be_visible()
     expect(page.locator(".organiser-name").last).to_be_visible()
-    expect(page.locator(".organiser-institution")).to_have_text(["University of Oxford"] * 3 + ["University of Oxford / SOFAIR", "University of Oxford / BOLD"])
+    expect(page.locator(".organiser-institution")).to_have_text(["University of Oxford"] * 3 + ["University of Oxford / SOFAIR", "University of Oxford / BOLD", "University of Oxford / IDAI"])
     expect(page.locator(".organiser-institution").first).to_be_visible()
     assert page.locator("[data-organiser], .organiser-affiliation, .organiser-card button").count() == 0
-    assert page.locator(".organiser-grid").evaluate("el => getComputedStyle(el).gridTemplateColumns.split(' ').length") == 5
+    assert page.locator(".organiser-grid").first.evaluate("el => getComputedStyle(el).gridTemplateColumns.split(' ').length") == 5
     check_images_and_overflow(page, "organisers")
     # Names must fit on one line, including just above column breakpoints.
     page.evaluate("document.fonts.ready")
@@ -83,7 +85,7 @@ with sync_playwright() as p:
     assert touch_page.goto(f"{BASE}/organisers.html").status == 200
     expect(touch_page.locator(".organiser-name").last).to_be_visible()
     expect(touch_page.locator(".organiser-institution").last).to_be_visible()
-    assert touch_page.locator(".organiser-grid").evaluate("el => getComputedStyle(el).gridTemplateColumns.split(' ').length") == 2
+    assert touch_page.locator(".organiser-grid").first.evaluate("el => getComputedStyle(el).gridTemplateColumns.split(' ').length") == 2
     touch_page.screenshot(path="/private/tmp/oxsas-organisers-mobile.png", full_page=True)
     touch_page.close()
 

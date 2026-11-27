@@ -47,3 +47,5 @@ Original logo files are preserved. Logos are displayed in their original colours
 - `organisers/michael-wooldridge.webp`: portrait supplied by the organiser (`mike.webp`), with a per-person crop matching the existing profiles.
 
 - `organisers/anisoara-calinescu.jpg`: portrait supplied by the organiser (`ani.jpg`), displayed with a top-centred crop to retain the full head.
+
+- `organisers/emmanuele-la-malfa.webp`: matching copy of the portrait supplied in chat, retrieved from [IDAI](https://decentralized-ai.org/assets/redesign/portraits/emanuele-lamalfa@2x.webp).
