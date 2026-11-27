@@ -60,11 +60,13 @@ with sync_playwright() as p:
     assert page.locator(".hero-media img").get_attribute("src") == "assets/college-grounds.jpg"
     assert page.get_by_role("heading", name="Core Organising Team").is_visible()
     assert page.get_by_role("heading", name="Co-organisers", exact=True).is_visible()
+    assert page.get_by_role("heading", name="Advisory Team", exact=True).is_visible()
+    assert page.locator(".advisory-team .organiser-name").all_text_contents() == ["David Barber"]
     assert page.locator(".co-organising-team .organiser-name").all_text_contents() == ["Emmanuele La Malfa", "Samuele Marro", "Saar Cohen"]
-    assert page.locator(".organiser-name").all_text_contents() == ["Nick Bishop", "David Hyland", "Daniel Jarne Ornia", "Michael Wooldridge", "Anisoara Calinescu", "Emmanuele La Malfa", "Samuele Marro", "Saar Cohen"]
+    assert page.locator(".organiser-name").all_text_contents() == ["Nick Bishop", "David Hyland", "Daniel Jarne Ornia", "Michael Wooldridge", "Anisoara Calinescu", "Emmanuele La Malfa", "Samuele Marro", "Saar Cohen", "David Barber"]
     expect(page.locator(".organiser-name").first).to_be_visible()
     expect(page.locator(".organiser-name").last).to_be_visible()
-    expect(page.locator(".organiser-institution")).to_have_text(["University of Oxford"] * 3 + ["University of Oxford / SOFAIR", "University of Oxford / BOLD", "University of Oxford / IDAI", "University of Oxford / IDAI", "University of Oxford"])
+    expect(page.locator(".organiser-institution")).to_have_text(["University of Oxford"] * 3 + ["University of Oxford / SOFAIR", "University of Oxford / BOLD", "University of Oxford / IDAI", "University of Oxford / IDAI", "University of Oxford", "UCL / SOFAIR"])
     expect(page.locator(".organiser-institution").first).to_be_visible()
     assert page.locator("[data-organiser], .organiser-affiliation, .organiser-card button").count() == 0
     assert page.locator(".organiser-grid").first.evaluate("el => getComputedStyle(el).gridTemplateColumns.split(' ').length") == 5

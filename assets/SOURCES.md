@@ -53,3 +53,5 @@ Original logo files are preserved. Logos are displayed in their original colours
 - `organisers/samuele-marro.webp`: matching copy of the portrait supplied in chat, retrieved from [IDAI](https://decentralized-ai.org/assets/redesign/portraits/samuele-marro@2x.webp).
 
 - `organisers/saar-cohen.webp`: matching copy of the portrait supplied in chat, retrieved from [Saar’s personal website](https://saarcohen30.github.io/_astro/portrait.q11EOcAp_1MW3rr.webp), with a per-person crop retaining his face.
+
+- `organisers/david-barber.jpg`: matching copy of the photo supplied in chat, retrieved from [SOFAIR](https://www.sofair.uk/__l5e/assets-v1/d3faccf7-8dde-48ce-b759-1df01be98e62/david-barber-speaking.png), resized for web delivery with a per-person head-and-shoulders crop.
