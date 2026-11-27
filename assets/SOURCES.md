@@ -57,3 +57,5 @@ Original logo files are preserved. Logos are displayed in their original colours
 - `organisers/david-barber.jpg`: matching copy of the photo supplied in chat, retrieved from [SOFAIR](https://www.sofair.uk/__l5e/assets-v1/d3faccf7-8dde-48ce-b759-1df01be98e62/david-barber-speaking.png), resized for web delivery with a per-person head-and-shoulders crop.
 
 - `organisers/jakob-foerster.jpg`: matching copy of the portrait supplied in chat, retrieved from [BOLD](https://bold-lab.ai/profile-assets/jakob-foerster-new.png), saved as a web JPEG with a vertically centred crop to show his chin and a little neck.
+
+- `organisers/patrick-rebeschini.jpg`: portrait selected by the organiser from [Patrick’s Oxford website](https://www.stats.ox.ac.uk/~rebeschi/images/bio/random.jpg), with a per-person head-and-shoulders crop.
