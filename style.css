@@ -506,7 +506,7 @@ dialog h2 { margin: 0; font: 400 34px/1.1 var(--serif); letter-spacing: -.02em; 
 .dates-table tbody tr:not(:last-child) > * { border-bottom: 1px solid rgba(0, 33, 71, .3); }
 .dates-table tbody th { font-weight: 500; }
 .dates-table tr > :last-child { padding-right: 0; }
-.date-countdown { color: inherit; font: 700 .875rem/1.4 var(--sans); font-variant-numeric: tabular-nums; }
+.date-countdown { color: inherit; font: inherit; font-weight: 400; font-variant-numeric: tabular-nums; }
 @media (max-width: 640px) {
   .dates-table { table-layout: fixed; }
   .dates-table th, .dates-table td { padding: 12px 8px 12px 0; overflow-wrap: break-word; }
