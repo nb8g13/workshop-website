@@ -111,6 +111,9 @@ with sync_playwright() as p:
     page.reload()
     expect(page.get_by_role("heading", name="Key Dates", exact=True)).to_be_visible()
     assert page.locator(".dates-table tbody tr").count() == 6
+    assert page.locator(".dates-table thead th").count() == 2
+    assert page.locator(".dates-table tbody th > [data-countdown]").count() == 6
+    assert page.locator(".date-countdown").first.evaluate("el => parseFloat(getComputedStyle(el).fontSize) < parseFloat(getComputedStyle(el.parentElement).fontSize)")
     assert page.locator(".dates-table time").all_text_contents() == ["1st December 2026", "29th January 2027", "19th February 2027", "28th February 2027", "26th March 2027", "8th April 2027"]
     assert page.locator("[data-countdown]").evaluate_all("els => els.map(el => el.dataset.countdown)") == ["2026-12-02T12:00:00Z", "2027-01-30T12:00:00Z", "2027-02-20T12:00:00Z", "2027-03-01T12:00:00Z", "2027-03-27T12:00:00Z", "2027-04-09T12:00:00Z"]
     expect(page.locator("[data-countdown]").first).to_have_text("00 weeks 04 days 23:59:59")

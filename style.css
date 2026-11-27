@@ -501,10 +501,10 @@ dialog h2 { margin: 0; font: 400 34px/1.1 var(--serif); letter-spacing: -.02em; 
 .dates-table thead th { color: var(--ink-2); font-weight: 500; }
 .dates-table tbody th { font-weight: 500; }
 .dates-table th:last-child, .dates-table td:last-child { padding-right: 0; }
-.date-countdown { font-variant-numeric: tabular-nums; }
+.date-countdown { display: block; margin-top: 6px; color: var(--ink-2); font: 400 .875rem/1.5 var(--sans); font-variant-numeric: tabular-nums; }
 @media (max-width: 640px) {
   .dates-table { table-layout: fixed; }
   .dates-table th, .dates-table td { padding: 16px 10px 16px 0; overflow-wrap: break-word; }
-  .dates-table th:first-child { width: 36%; }
-  .dates-table th:nth-child(2) { width: 34%; }
+  .dates-table th:first-child { width: 58%; }
+  .dates-table th:nth-child(2) { width: 42%; }
 }
