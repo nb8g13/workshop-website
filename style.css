@@ -108,6 +108,7 @@ button { font: inherit; color: inherit; cursor: pointer; -webkit-tap-highlight-c
 }
 .header-nav a[href]:hover { background: var(--royal); }
 .header-nav a[aria-current=page] { text-decoration: underline; text-underline-offset: .22em; }
+.page-organisers .header-nav a[aria-current=page] { text-decoration: none; }
 .header-nav a[aria-disabled=true] { cursor: default; }
 .site-header :focus-visible { outline-color: #fff; }
 
