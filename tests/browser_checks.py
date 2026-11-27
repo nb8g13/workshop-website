@@ -127,9 +127,10 @@ with sync_playwright() as p:
     assert page.locator(".dates-table thead th").count() == 3
     assert page.locator(".dates-table tbody tr").evaluate_all("rows => rows.every(row => row.children.length === 3)")
     assert page.locator(".dates-table tbody td:nth-child(3) [data-countdown]").count() == 6
-    assert page.locator(".key-dates-panel").evaluate("el => getComputedStyle(el).backgroundColor") == "rgb(0, 33, 71)"
+    assert page.locator(".key-dates-panel").evaluate("el => getComputedStyle(el).backgroundColor") == "rgb(212, 205, 244)"
+    assert page.locator(".key-dates-panel").evaluate("el => getComputedStyle(el).color") == "rgb(0, 33, 71)"
     assert page.locator(".key-dates .team-title").evaluate("el => getComputedStyle(el, '::after').content") == "none"
-    assert page.locator(".dates-table tbody tr").first.locator("th").evaluate("el => getComputedStyle(el).borderBottomColor") == "rgb(255, 255, 255)"
+    assert page.locator(".dates-table tbody tr").first.locator("th").evaluate("el => getComputedStyle(el).borderBottomColor") == "rgba(0, 33, 71, 0.3)"
     assert page.locator(".dates-table time").all_text_contents() == ["1st December 2026", "29th January 2027", "19th February 2027", "28th February 2027", "26th March 2027", "8th April 2027"]
     assert page.locator("[data-countdown]").evaluate_all("els => els.map(el => el.dataset.countdown)") == ["2026-12-02T12:00:00Z", "2027-01-30T12:00:00Z", "2027-02-20T12:00:00Z", "2027-03-01T12:00:00Z", "2027-03-27T12:00:00Z", "2027-04-09T12:00:00Z"]
     expect(page.locator("[data-countdown]").first).to_have_text("00 weeks 04 days 23:59:59")
