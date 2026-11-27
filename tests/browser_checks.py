@@ -105,6 +105,19 @@ with sync_playwright() as p:
     assert page.get_by_role("heading", name="Call For Papers", exact=True).is_visible()
     assert page.locator(".hero-media img").get_attribute("src") == "assets/cfp-terrace-quad.jpg"
     assert page.get_by_role("navigation").get_by_role("link", name="CFP", exact=True).get_attribute("aria-current") == "page"
+    assert page.locator(".dates-note").count() == 0
+    for label, message in [("Submission Site", "A link to the submission site will be announced at a later date"), ("Latex Template", "The latex template will be released at a later date.")]:
+        button = page.get_by_role("button", name=label, exact=True)
+        button.click()
+        expect(page.get_by_role("dialog")).to_be_visible()
+        expect(page.locator("#dialog-title")).to_have_text(label)
+        expect(page.locator("#dialog-copy")).to_have_text(message)
+        page.keyboard.press("Escape")
+        expect(page.get_by_role("dialog")).not_to_be_visible()
+        expect(button).to_be_focused()
+    page.get_by_role("button", name="Submission Site", exact=True).click()
+    page.get_by_role("button", name="Back to the call for papers", exact=True).click()
+    expect(page.get_by_role("dialog")).not_to_be_visible()
     from datetime import datetime, timezone
     page.clock.install(time=datetime(2026, 11, 27, 12, tzinfo=timezone.utc))
     page.clock.pause_at(datetime(2026, 11, 27, 12, 0, 1, tzinfo=timezone.utc))

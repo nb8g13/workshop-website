@@ -495,7 +495,8 @@ dialog h2 { margin: 0; font: 400 34px/1.1 var(--serif); letter-spacing: -.02em; 
 /* CFP milestones and AoE countdowns. */
 .key-dates { padding-top: clamp(40px, 4vw, 56px); }
 .key-dates .team-title { margin-bottom: 24px; }
-.dates-note { margin: 0 0 32px; color: var(--ink-2); }
+.cfp-resources { display: flex; gap: 12px; width: fit-content; max-width: 100%; margin: 0 0 28px; }
+.cfp-resources .button { flex: 1; justify-content: center; text-align: center; }
 .dates-table { width: 100%; border-collapse: collapse; text-align: left; }
 .dates-table th, .dates-table td { padding: 4px 24px 4px 0; border-bottom: 1px solid var(--stone); vertical-align: top; }
 .dates-table thead th { color: var(--ink-2); font-weight: 500; }
@@ -509,3 +510,5 @@ dialog h2 { margin: 0; font: 400 34px/1.1 var(--serif); letter-spacing: -.02em; 
   .dates-table th:first-child { width: 58%; }
   .dates-table th:nth-child(2) { width: 42%; }
 }
+
+@media (max-width: 640px) { .cfp-resources .button { padding: 12px 14px; font-size: 1rem; } }

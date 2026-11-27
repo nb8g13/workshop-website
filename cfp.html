@@ -41,8 +41,11 @@
     <section class="section key-dates" aria-labelledby="key-dates-title">
       <div class="container">
         <h2 class="team-title" id="key-dates-title">Key Dates</h2>
-        <p class="dates-note" id="dates-note">All dates are Anywhere on Earth (AoE, UTC−12). Countdowns run to the end of each date.</p>
-        <table class="dates-table" aria-labelledby="key-dates-title" aria-describedby="dates-note">
+        <div class="cfp-resources">
+          <button type="button" class="button" data-dialog="submission" data-dialog-title="Submission Site" data-dialog-copy="A link to the submission site will be announced at a later date" aria-haspopup="dialog">Submission Site</button>
+          <button type="button" class="button" data-dialog="latex" data-dialog-title="Latex Template" data-dialog-copy="The latex template will be released at a later date." aria-haspopup="dialog">Latex Template</button>
+        </div>
+        <table class="dates-table" aria-labelledby="key-dates-title">
           <thead class="sr-only"><tr><th scope="col">Milestone</th><th scope="col">Date (AoE)</th></tr></thead>
           <tbody>
             <tr>
@@ -85,5 +88,11 @@
     </div>
   </footer>
 
+  <dialog id="info-dialog" aria-labelledby="dialog-title" aria-describedby="dialog-copy">
+    <button type="button" class="close-dialog" aria-label="Close dialog">×</button>
+    <h2 id="dialog-title">Submission Site</h2>
+    <p id="dialog-copy"></p>
+    <button type="button" class="button close-button">Back to the call for papers</button>
+  </dialog>
 </body>
 </html>

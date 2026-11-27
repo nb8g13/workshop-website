@@ -77,11 +77,15 @@ if(schedule&&tabs.length){
   selectDay(0);
 }
 
-/* ---------- "Coming soon" dialogs (homepage) ---------- */
+/* ---------- "Coming soon" dialogs ---------- */
 const dialog=document.querySelector('#info-dialog');
 if(dialog){
-  document.querySelector('[data-dialog="contributions"]').addEventListener('click',()=>dialog.showModal());
-  document.querySelectorAll('.close-dialog,.close-button').forEach(button=>button.addEventListener('click',()=>dialog.close()));
+  document.querySelectorAll('[data-dialog]').forEach(button => button.addEventListener('click', () => {
+    if (button.dataset.dialogTitle) dialog.querySelector('#dialog-title').textContent = button.dataset.dialogTitle;
+    if (button.dataset.dialogCopy) dialog.querySelector('#dialog-copy').textContent = button.dataset.dialogCopy;
+    dialog.showModal();
+  }));
+  dialog.querySelectorAll('.close-dialog,.close-button').forEach(button=>button.addEventListener('click',()=>dialog.close()));
   dialog.addEventListener('click',e=>{const r=dialog.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)dialog.close();});
 }
 
