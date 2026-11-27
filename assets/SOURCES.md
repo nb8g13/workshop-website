@@ -43,3 +43,5 @@ Original logo files are preserved. Logos are displayed in their original colours
 - `organisers/david-hyland.jpg`: portrait supplied by the organiser (`david.JPG`), displayed with a centred rectangular crop at 1.4× scale to match the head-and-shoulders framing of Nick’s portrait.
 
 - `organisers/daniel-jarne-ornia.jpg`: portrait supplied by the organiser (`daniel.jpg`), resized for web delivery with a per-person crop matching the existing profiles.
+
+- `organisers/michael-wooldridge.webp`: portrait supplied by the organiser (`mike.webp`), with a per-person crop matching the existing profiles.

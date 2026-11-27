@@ -59,10 +59,10 @@ with sync_playwright() as p:
     assert page.url.endswith("/organisers.html")
     assert page.locator(".hero-media img").get_attribute("src") == "assets/college-grounds.jpg"
     assert page.get_by_role("heading", name="Core Organising Team").is_visible()
-    assert page.locator(".organiser-name").all_text_contents() == ["Nick Bishop", "David Hyland", "Daniel Jarne Ornia"]
+    assert page.locator(".organiser-name").all_text_contents() == ["Nick Bishop", "David Hyland", "Daniel Jarne Ornia", "Michael Wooldridge"]
     expect(page.locator(".organiser-name").first).to_be_visible()
     expect(page.locator(".organiser-name").last).to_be_visible()
-    expect(page.locator(".organiser-institution")).to_have_text(["University of Oxford"] * 3)
+    expect(page.locator(".organiser-institution")).to_have_text(["University of Oxford"] * 3 + ["University of Oxford / BOLD"])
     expect(page.locator(".organiser-institution").first).to_be_visible()
     assert page.locator("[data-organiser], .organiser-affiliation, .organiser-card button").count() == 0
     assert page.locator(".organiser-grid").evaluate("el => getComputedStyle(el).gridTemplateColumns.split(' ').length") == 5
