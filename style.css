@@ -460,15 +460,15 @@ dialog h2 { margin: 0; font: 400 34px/1.1 var(--serif); letter-spacing: -.02em; 
 /* ---------- Organisers: add one card and named portrait per person ---------- */
 .team-title { margin: 0 0 48px; font: 400 clamp(32px, 3.5vw, 48px)/1.12 var(--serif); letter-spacing: -.02em; }
 .organiser-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 48px 24px; }
-.organiser-card { text-align: left; }
+.organiser-card { container-type: inline-size; text-align: left; }
 .organiser-portrait { display: block; width: 100%; aspect-ratio: 1.1; overflow: hidden; background: var(--stone); }
 .organiser-portrait img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: var(--portrait-position, center); transform: scale(var(--portrait-scale, 1)); transform-origin: var(--portrait-origin, center); }
-.organiser-name { margin: 24px 0 8px; font: 400 23px/1.2 var(--serif); letter-spacing: -.01em; }
+.organiser-name { margin: 24px 0 8px; font: 400 clamp(1rem, 10cqi, 1.4375rem)/1.2 var(--serif); letter-spacing: -.01em; white-space: nowrap; }
 .organiser-institution { margin: 0; color: var(--ink-2); font: 400 16px/1.5 var(--sans); }
 @media (max-width: 1000px) { .organiser-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 @media (max-width: 640px) {
   .organiser-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px 22px; }
-  .organiser-name { margin-top: 18px; font-size: 21px; }
+  .organiser-name { margin-top: 18px; }
 }
 @media (max-width: 380px) { .organiser-grid { grid-template-columns: minmax(0, 1fr); } }
 

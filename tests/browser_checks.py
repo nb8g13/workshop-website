@@ -67,6 +67,14 @@ with sync_playwright() as p:
     assert page.locator("[data-organiser], .organiser-affiliation, .organiser-card button").count() == 0
     assert page.locator(".organiser-grid").evaluate("el => getComputedStyle(el).gridTemplateColumns.split(' ').length") == 5
     check_images_and_overflow(page, "organisers")
+    # Names must fit on one line, including just above column breakpoints.
+    page.evaluate("document.fonts.ready")
+    for width in (320, 380, 381, 390, 640, 641, 768, 1000, 1001, 1100, 1280, 1440):
+        page.set_viewport_size({"width": width, "height": 1000})
+        for name in page.locator(".organiser-name").all():
+            assert name.evaluate("el => el.scrollWidth <= el.clientWidth"), f"Name overflow at {width}px: {name.text_content()}"
+            assert name.evaluate("el => el.clientHeight <= parseFloat(getComputedStyle(el).lineHeight) + 1"), f"Wrapped name at {width}px"
+    page.set_viewport_size({"width": 1440, "height": 1000})
     portrait = page.locator(".organiser-portrait").first
     assert portrait.evaluate("el => getComputedStyle(el).borderRadius") == "0px"
     portrait.screenshot(path="/private/tmp/oxsas-nick-profile.png")
