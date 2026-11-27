@@ -51,3 +51,5 @@ Original logo files are preserved. Logos are displayed in their original colours
 - `organisers/emmanuele-la-malfa.webp`: matching copy of the portrait supplied in chat, retrieved from [IDAI](https://decentralized-ai.org/assets/redesign/portraits/emanuele-lamalfa@2x.webp).
 
 - `organisers/samuele-marro.webp`: matching copy of the portrait supplied in chat, retrieved from [IDAI](https://decentralized-ai.org/assets/redesign/portraits/samuele-marro@2x.webp).
+
+- `organisers/saar-cohen.webp`: matching copy of the portrait supplied in chat, retrieved from [Saar’s personal website](https://saarcohen30.github.io/_astro/portrait.q11EOcAp_1MW3rr.webp), with a per-person crop retaining his face.
