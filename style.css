@@ -490,12 +490,14 @@ dialog h2 { margin: 0; font: 400 34px/1.1 var(--serif); letter-spacing: -.02em; 
   .page-banner .hero-media img { object-position: 42% center; }
 }
 
+.page-cfp .hero { min-height: 360px; }
 .page-cfp .hero-media img { object-position: center top; }
+@media (max-width: 640px) { .page-cfp .hero { min-height: 420px; } }
 
 /* CFP milestones and AoE countdowns. */
 .key-dates { padding-top: clamp(40px, 4vw, 56px); }
 .key-dates .team-title { margin-bottom: 24px; }
-.cfp-resources { display: flex; flex-wrap: wrap; gap: 12px; width: fit-content; max-width: 100%; margin: 0 0 28px; }
+.cfp-resources { display: flex; flex-wrap: wrap; gap: 12px; width: fit-content; max-width: 100%; margin: 24px 0 0; }
 .cfp-resources .button { flex: 0 0 auto; white-space: nowrap; }
 .dates-table { width: 100%; border-collapse: collapse; text-align: left; }
 .dates-table th, .dates-table td { padding: 4px 24px 4px 0; border-bottom: 1px solid var(--stone); vertical-align: top; }

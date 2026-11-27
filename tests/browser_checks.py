@@ -133,10 +133,13 @@ with sync_playwright() as p:
     page.clock.fast_forward(60000)
     expect(page.locator("[data-countdown]").first).to_have_text("00 weeks 04 days 23:58:59")
     check_images_and_overflow(page, "cfp")
-    assert page.locator(".hero").bounding_box()["height"] == 300
+    assert page.locator(".hero").bounding_box()["height"] == 360
+    assert page.locator(".hero .cfp-resources .button").count() == 2
+    assert page.locator(".cfp-resources").bounding_box()["y"] > page.locator("h1").bounding_box()["y"] + page.locator("h1").bounding_box()["height"]
     page.screenshot(path="/private/tmp/oxsas-cfp-desktop.png", full_page=True)
     page.set_viewport_size({"width": 390, "height": 844})
     assert page.locator(".header-nav").bounding_box()["y"] + page.locator(".header-nav").bounding_box()["height"] < page.locator("h1").bounding_box()["y"]
+    assert page.locator(".cfp-resources").bounding_box()["y"] + page.locator(".cfp-resources").bounding_box()["height"] <= page.locator(".hero").bounding_box()["height"]
     page.screenshot(path="/private/tmp/oxsas-cfp-mobile.png", full_page=True)
     page.set_viewport_size({"width": 1440, "height": 1000})
 
