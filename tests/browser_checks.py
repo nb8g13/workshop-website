@@ -33,7 +33,7 @@ with sync_playwright() as p:
     nav = page.get_by_role("navigation", name="Main navigation")
     assert nav.get_by_role("link").all_text_contents() == ["Speakers", "CFP", "Getting Here", "Organisers"]
     assert nav.locator('a[href="schedule.html"]').is_hidden()
-    assert nav.locator("[aria-disabled=true]").count() == 2
+    assert nav.locator("[aria-disabled=true]").count() == 1
     assert page.locator("#schedule, .session").count() == 0
     nav.get_by_role("link", name="Speakers", exact=True).click()
     assert page.url.endswith("#speakers")
@@ -98,6 +98,20 @@ with sync_playwright() as p:
     assert touch_page.locator(".organiser-grid").first.evaluate("el => getComputedStyle(el).gridTemplateColumns.split(' ').length") == 2
     touch_page.screenshot(path="/private/tmp/oxsas-organisers-mobile.png", full_page=True)
     touch_page.close()
+
+    # CFP: compact banner and a working navigation link, ready for future content.
+    page.get_by_role("navigation").get_by_role("link", name="CFP", exact=True).click()
+    assert page.url.endswith("/cfp.html")
+    assert page.get_by_role("heading", name="Call For Papers", exact=True).is_visible()
+    assert page.locator(".hero-media img").get_attribute("src") == "assets/cfp-terrace-quad.jpg"
+    assert page.get_by_role("navigation").get_by_role("link", name="CFP", exact=True).get_attribute("aria-current") == "page"
+    check_images_and_overflow(page, "cfp")
+    assert page.locator(".hero").bounding_box()["height"] == 300
+    page.screenshot(path="/private/tmp/oxsas-cfp-desktop.png", full_page=True)
+    page.set_viewport_size({"width": 390, "height": 844})
+    assert page.locator(".header-nav").bounding_box()["y"] + page.locator(".header-nav").bounding_box()["height"] < page.locator("h1").bounding_box()["y"]
+    page.screenshot(path="/private/tmp/oxsas-cfp-mobile.png", full_page=True)
+    page.set_viewport_size({"width": 1440, "height": 1000})
 
     # Schedule page: reachable by URL, kept out of search results.
     assert page.goto(f"{BASE}/schedule.html").status == 200

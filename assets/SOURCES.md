@@ -59,3 +59,5 @@ Original logo files are preserved. Logos are displayed in their original colours
 - `organisers/jakob-foerster.jpg`: matching copy of the portrait supplied in chat, retrieved from [BOLD](https://bold-lab.ai/profile-assets/jakob-foerster-new.png), saved as a web JPEG with a vertically centred crop to show his chin and a little neck.
 
 - `organisers/patrick-rebeschini.jpg`: portrait selected by the organiser from [Patrick’s Oxford website](https://www.stats.ox.ac.uk/~rebeschi/images/bio/random.jpg), with a per-person head-and-shoulders crop.
+
+- `cfp-terrace-quad.jpg`: [Worcester College terrace quad panorama](https://www.worc.ox.ac.uk/wp-content/uploads/2023/12/Terrace-quad-panorama-scaled.jpg), selected by the organiser for the CFP banner.
