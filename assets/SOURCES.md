@@ -45,3 +45,5 @@ Original logo files are preserved. Logos are displayed in their original colours
 - `organisers/daniel-jarne-ornia.jpg`: portrait supplied by the organiser (`daniel.jpg`), resized for web delivery with a per-person crop matching the existing profiles.
 
 - `organisers/michael-wooldridge.webp`: portrait supplied by the organiser (`mike.webp`), with a per-person crop matching the existing profiles.
+
+- `organisers/anisoara-calinescu.jpg`: portrait supplied by the organiser (`ani.jpg`), displayed with a top-centred crop to retain the full head.
