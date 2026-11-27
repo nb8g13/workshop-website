@@ -500,7 +500,7 @@ dialog h2 { margin: 0; font: 400 34px/1.1 var(--serif); letter-spacing: -.02em; 
 .key-dates .team-title::after { content: ""; flex: 1; height: 1px; background: var(--rule); }
 .cfp-resources { display: flex; flex-wrap: wrap; gap: 12px; width: fit-content; max-width: 100%; margin: 24px 0 0; }
 .cfp-resources .button { flex: 0 0 auto; white-space: nowrap; }
-.dates-table { width: 100%; border-collapse: separate; border-spacing: 0 8px; text-align: left; }
+.dates-table { width: auto; max-width: 100%; border-collapse: separate; border-spacing: 0 8px; text-align: left; }
 .dates-table th, .dates-table td { padding: 10px 14px; background: var(--ox-blue); color: #fff; vertical-align: top; }
 .dates-table thead th { color: var(--ink-2); font-weight: 500; }
 .dates-table tbody th { font-weight: 500; }
@@ -509,7 +509,7 @@ dialog h2 { margin: 0; font: 400 34px/1.1 var(--serif); letter-spacing: -.02em; 
 .dates-table th:last-child, .dates-table td:last-child { padding-right: 14px; }
 .date-countdown { display: block; margin-top: 2px; color: #fff; font: 700 .875rem/1.4 var(--sans); font-variant-numeric: tabular-nums; }
 @media (max-width: 640px) {
-  .dates-table { table-layout: fixed; }
+  .dates-table { width: 100%; table-layout: fixed; }
   .dates-table th, .dates-table td { padding: 10px 12px; overflow-wrap: break-word; }
   .dates-table th:first-child { width: 58%; }
   .dates-table th:nth-child(2) { width: 42%; }
