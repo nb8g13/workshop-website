@@ -500,8 +500,9 @@ dialog h2 { margin: 0; font: 400 34px/1.1 var(--serif); letter-spacing: -.02em; 
 .dates-table th, .dates-table td { padding: 4px 24px 4px 0; border-bottom: 1px solid var(--stone); vertical-align: top; }
 .dates-table thead th { color: var(--ink-2); font-weight: 500; }
 .dates-table tbody th { font-weight: 500; }
+.dates-table tbody td { vertical-align: middle; }
 .dates-table th:last-child, .dates-table td:last-child { padding-right: 0; }
-.date-countdown { display: block; margin-top: 2px; color: var(--peach); font: 400 .875rem/1.4 var(--sans); font-variant-numeric: tabular-nums; }
+.date-countdown { display: block; margin-top: 2px; color: var(--sienna); font: 700 .875rem/1.4 var(--sans); font-variant-numeric: tabular-nums; }
 @media (max-width: 640px) {
   .dates-table { table-layout: fixed; }
   .dates-table th, .dates-table td { padding: 4px 10px 4px 0; overflow-wrap: break-word; }
