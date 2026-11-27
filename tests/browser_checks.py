@@ -107,14 +107,15 @@ with sync_playwright() as p:
     assert page.get_by_role("navigation").get_by_role("link", name="CFP", exact=True).get_attribute("aria-current") == "page"
     from datetime import datetime, timezone
     page.clock.install(time=datetime(2026, 11, 27, 12, tzinfo=timezone.utc))
+    page.clock.pause_at(datetime(2026, 11, 27, 12, 0, 1, tzinfo=timezone.utc))
     page.reload()
     expect(page.get_by_role("heading", name="Key Dates", exact=True)).to_be_visible()
     assert page.locator(".dates-table tbody tr").count() == 6
     assert page.locator(".dates-table time").all_text_contents() == ["1st December 2026", "29th January 2027", "19th February 2027", "28th February 2027", "26th March 2027", "8th April 2027"]
     assert page.locator("[data-countdown]").evaluate_all("els => els.map(el => el.dataset.countdown)") == ["2026-12-02T12:00:00Z", "2027-01-30T12:00:00Z", "2027-02-20T12:00:00Z", "2027-03-01T12:00:00Z", "2027-03-27T12:00:00Z", "2027-04-09T12:00:00Z"]
-    expect(page.locator("[data-countdown]").first).to_have_text("5 days 0 minutes")
+    expect(page.locator("[data-countdown]").first).to_have_text("00 weeks 04 days 23:59:59")
     page.clock.fast_forward(60000)
-    expect(page.locator("[data-countdown]").first).to_have_text("4 days 1439 minutes")
+    expect(page.locator("[data-countdown]").first).to_have_text("00 weeks 04 days 23:58:59")
     check_images_and_overflow(page, "cfp")
     assert page.locator(".hero").bounding_box()["height"] == 300
     page.screenshot(path="/private/tmp/oxsas-cfp-desktop.png", full_page=True)
@@ -125,7 +126,7 @@ with sync_playwright() as p:
 
     page.clock.set_system_time(datetime(2027, 4, 10, 12, tzinfo=timezone.utc))
     page.clock.run_for(1000)
-    expect(page.locator("[data-countdown]")).to_have_text(["0 days 0 minutes"] * 6)
+    expect(page.locator("[data-countdown]")).to_have_text(["00 weeks 00 days 00:00:00"] * 6)
 
     # Schedule page: reachable by URL, kept out of search results.
     assert page.goto(f"{BASE}/schedule.html").status == 200

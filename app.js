@@ -91,8 +91,13 @@ if (countdowns.length) {
   const updateCountdowns = () => {
     const now = Date.now();
     countdowns.forEach(timer => {
-      const minutes = Math.max(0, Math.ceil((Date.parse(timer.dataset.countdown) - now) / 60000));
-      timer.textContent = `${Math.floor(minutes / 1440)} days ${minutes % 1440} minutes`;
+      const seconds = Math.max(0, Math.ceil((Date.parse(timer.dataset.countdown) - now) / 1000));
+      const pad = value => String(value).padStart(2, '0');
+      const weeks = Math.floor(seconds / 604800);
+      const days = Math.floor(seconds / 86400) % 7;
+      const hours = Math.floor(seconds / 3600) % 24;
+      const minutes = Math.floor(seconds / 60) % 60;
+      timer.textContent = `${pad(weeks)} weeks ${pad(days)} days ${pad(hours)}:${pad(minutes)}:${pad(seconds % 60)}`;
     });
   };
   updateCountdowns();
