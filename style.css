@@ -492,7 +492,7 @@ dialog h2 { margin: 0; font: 400 34px/1.1 var(--serif); letter-spacing: -.02em; 
   left: calc(-1 * var(--portrait-offset));
   width: calc(100% + var(--portrait-gap));
   height: calc(100cqw / 1.1);
-  background: var(--lavender);
+  background: var(--sienna);
   pointer-events: none;
 }
 .organising-team .organiser-card:nth-child(5n)::before,
