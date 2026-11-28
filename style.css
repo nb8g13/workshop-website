@@ -107,7 +107,8 @@ button { font: inherit; color: inherit; cursor: pointer; -webkit-tap-highlight-c
   white-space: nowrap;
   transition: background .15s;
 }
-.header-nav a[href]:hover { background: var(--royal); }
+.wordmark { transition: background .15s; }
+.wordmark:hover, .header-nav a[href]:hover { background: var(--royal); }
 .header-nav a[aria-current=page] { text-decoration: underline; text-underline-offset: .22em; }
 :is(.page-organisers, .page-cfp) .header-nav a[aria-current=page] { text-decoration: none; }
 .header-nav a[aria-disabled=true] { cursor: default; }
