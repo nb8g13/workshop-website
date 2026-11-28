@@ -12,6 +12,16 @@ Run `python3 -m http.server 8000` from this directory and open http://localhost:
 
 Run `python3 scripts/build.py`. The generated `dist/` directory is ready for static hosting. Sites configuration is in `.openai/hosting.json`.
 
+## Automatic publishing with GitHub Pages
+
+The workflow in `.github/workflows/deploy-pages.yml` builds `dist/` and deploys it on every push to `main`. Merging a pull request into `main` also triggers publication. No personal deployment credentials are required.
+
+Initial setup requires enabling **Settings → Pages → Source: GitHub Actions**. A private repository requires a GitHub plan that supports Pages; otherwise the repository must be public. Until Pages is enabled and the domain is moved, `oxsas.org` continues to use the existing Sites deployment.
+
+After setup, collaborators can edit files locally or on GitHub, then commit to `main` or merge a pull request. Monitor publication under the repository's **Actions** tab. Only files copied by `scripts/build.py` are published; add new pages to that script. The workflow can also be run manually with **Run workflow**.
+
+For the custom domain, first configure `oxsas.org` in GitHub Pages settings, then replace the existing Squarespace apex (`@`) A records with `185.199.108.153`, `185.199.109.153`, `185.199.110.153`, and `185.199.111.153`. Preserve unrelated records, including email records. Enable **Enforce HTTPS** after GitHub issues the domain certificate. See [GitHub's custom domain instructions](https://docs.github.com/en/pages/configuring-a-custom-domain-for-your-github-pages-site/managing-a-custom-domain-for-your-github-pages-site).
+
 ## Editing
 
 - `index.html`: hero, endorsements, about, speakers, attend/contribute cards, footer.
