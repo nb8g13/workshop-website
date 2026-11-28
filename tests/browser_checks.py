@@ -140,7 +140,7 @@ with sync_playwright() as p:
     assert page.locator(".key-dates .team-title").evaluate("el => getComputedStyle(el, '::after').content") == "none"
     assert page.locator(".dates-table tbody tr").first.locator("th").evaluate("el => getComputedStyle(el).borderBottomColor") == "rgb(255, 255, 255)"
     assert page.locator(".dates-table time").all_text_contents() == ["1st December 2026", "22nd January 2027", "19th February 2027", "28th February 2027", "26th March 2027", "8th April 2027"]
-    assert page.locator("[data-countdown]").evaluate_all("els => els.map(el => el.dataset.countdown)") == ["2026-12-02T12:00:00Z", "2027-01-23T12:00:00Z", "2027-02-20T12:00:00Z", "2027-03-01T12:00:00Z", "2027-03-27T12:00:00Z", "2027-04-09T12:00:00Z"]
+    assert page.locator("[data-countdown]").evaluate_all("els => els.map(el => el.dataset.countdown)") == ["2026-12-02T12:00:00Z", "2027-01-23T12:00:00Z", "2027-02-20T12:00:00Z", "2027-03-01T12:00:00Z", "2027-03-27T12:00:00Z", "2027-04-08T08:00:00Z"]
     expect(page.locator("[data-countdown]").first).to_have_text("00 weeks 04 days 23:59:59")
     page.clock.fast_forward(60000)
     expect(page.locator("[data-countdown]").first).to_have_text("00 weeks 04 days 23:58:59")
