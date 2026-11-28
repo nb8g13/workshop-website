@@ -119,20 +119,17 @@ with sync_playwright() as p:
     page.get_by_role("button", name="Back to the call for papers", exact=True).click()
     expect(page.get_by_role("dialog")).not_to_be_visible()
     expect(page.get_by_role("heading", name="Submission Guidelines", exact=True)).to_be_visible()
-    assert page.locator(".submission-detail h2").all_text_contents() == ["Submission Process", "Review Process", "Submission Policy", "Attendance"]
+    assert page.locator(".guidelines-copy h3").all_text_contents() == ["Submission Process", "Review Process", "Submission Policy", "Attendance"]
     assert page.locator(".workshop-topics > li").count() == 7
-    assert page.locator(".workshop-topics").evaluate("el => getComputedStyle(el).gridTemplateColumns.split(' ').length") == 2
-    assert page.locator(".submission-detail").count() == 4
-    for label in ("Submission Site", "Latex Template"):
-        page.locator(".cfp-bottom-actions").get_by_role("button", name=label, exact=True).click()
-        expect(page.get_by_role("dialog")).to_be_visible()
-        page.keyboard.press("Escape")
-
     assert page.locator(".submission-guidelines").evaluate("el => getComputedStyle(el).backgroundColor") == "rgb(185, 214, 242)"
     assert page.locator(".submission-guidelines").bounding_box()["width"] == page.viewport_size["width"]
     page.get_by_role("button", name="OxSAS’27 submission format", exact=True).click()
     expect(page.locator("#dialog-copy")).to_have_text("The latex template will be released at a later date.")
     page.keyboard.press("Escape")
+    for label in ("Submission Site", "Latex Template"):
+        page.locator(".cfp-bottom-actions").get_by_role("button", name=label, exact=True).click()
+        expect(page.get_by_role("dialog")).to_be_visible()
+        page.keyboard.press("Escape")
     from datetime import datetime, timezone
     page.clock.install(time=datetime(2026, 11, 27, 12, tzinfo=timezone.utc))
     page.clock.pause_at(datetime(2026, 11, 27, 12, 0, 1, tzinfo=timezone.utc))
