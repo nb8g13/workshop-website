@@ -13,6 +13,8 @@
   --sage: #A0AF84;
   --dusk: #C4A29E;
   --sienna: #994636;
+  --ocean-grey: #789E9E;
+  --mauve: #776885;
 
   /* Roles */
   --ink: var(--ox-blue);
@@ -481,10 +483,13 @@ dialog h2 { margin: 0; font: 400 34px/1.1 var(--serif); letter-spacing: -.02em; 
 }
 @media (max-width: 380px) { .organiser-grid { grid-template-columns: minmax(0, 1fr); } }
 
-/* Joined, offset colour blocks behind each row of core-team portraits. */
-.organising-team .organiser-grid { --portrait-offset: 24px; --portrait-gap: 24px; }
-.organising-team .organiser-card { position: relative; isolation: isolate; }
-.organising-team .organiser-card::before {
+/* Joined, offset colour blocks behind each row of team portraits. */
+.organising-team { --portrait-backdrop: var(--sienna); }
+.co-organising-team { --portrait-backdrop: var(--ocean-grey); }
+.advisory-team { --portrait-backdrop: var(--mauve); }
+.page-organisers .organiser-grid { --portrait-offset: 24px; --portrait-gap: 24px; }
+.page-organisers .organiser-card { position: relative; isolation: isolate; }
+.page-organisers .organiser-card::before {
   content: "";
   position: absolute;
   z-index: -1;
@@ -492,26 +497,26 @@ dialog h2 { margin: 0; font: 400 34px/1.1 var(--serif); letter-spacing: -.02em; 
   left: calc(-1 * var(--portrait-offset));
   width: calc(100% + var(--portrait-gap));
   height: calc(100cqw / 1.1);
-  background: var(--sienna);
+  background: var(--portrait-backdrop);
   pointer-events: none;
 }
-.organising-team .organiser-card:nth-child(5n)::before,
-.organising-team .organiser-card:last-child::before { width: 100%; }
+.page-organisers .organiser-card:nth-child(5n)::before,
+.page-organisers .organiser-card:last-child::before { width: 100%; }
 @media (max-width: 1000px) {
-  .organising-team .organiser-grid { --portrait-offset: 16px; }
-  .organising-team .organiser-card:nth-child(5n)::before { width: calc(100% + var(--portrait-gap)); }
-  .organising-team .organiser-card:nth-child(3n)::before,
-  .organising-team .organiser-card:last-child::before { width: 100%; }
+  .page-organisers .organiser-grid { --portrait-offset: 16px; }
+  .page-organisers .organiser-card:nth-child(5n)::before { width: calc(100% + var(--portrait-gap)); }
+  .page-organisers .organiser-card:nth-child(3n)::before,
+  .page-organisers .organiser-card:last-child::before { width: 100%; }
 }
 @media (max-width: 640px) {
-  .organising-team .organiser-grid { --portrait-offset: 12px; --portrait-gap: 22px; }
-  .organising-team .organiser-card:nth-child(3n)::before { width: calc(100% + var(--portrait-gap)); }
-  .organising-team .organiser-card:nth-child(2n)::before,
-  .organising-team .organiser-card:last-child::before { width: 100%; }
+  .page-organisers .organiser-grid { --portrait-offset: 12px; --portrait-gap: 22px; }
+  .page-organisers .organiser-card:nth-child(3n)::before { width: calc(100% + var(--portrait-gap)); }
+  .page-organisers .organiser-card:nth-child(2n)::before,
+  .page-organisers .organiser-card:last-child::before { width: 100%; }
 }
 @media (max-width: 380px) {
-  .organising-team .organiser-card::before,
-  .organising-team .organiser-card:nth-child(n)::before { width: 100%; }
+  .page-organisers .organiser-card::before,
+  .page-organisers .organiser-card:nth-child(n)::before { width: 100%; }
 }
 
 /* Compact photo banners shared by the Organisers and CFP pages. */
