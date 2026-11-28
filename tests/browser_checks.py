@@ -31,12 +31,11 @@ with sync_playwright() as p:
     assert page.locator(".hero-media img").get_attribute("src") == "assets/venue-exterior.jpg"
     assert page.locator(".partner-row a").evaluate_all("links => links.map(link => link.getAttribute('href'))") == ["https://www.cs.ox.ac.uk", "https://bold-lab.ai", "https://www.sofair.uk", "https://www.ellis.ox.ac.uk", "https://decentralized-ai.org"]
     nav = page.get_by_role("navigation", name="Main navigation")
-    assert nav.get_by_role("link").all_text_contents() == ["Speakers", "Submit", "Organisers"]
+    assert nav.get_by_role("link").all_text_contents() == ["Submit", "Organisers"]
     assert nav.locator('a[href="schedule.html"]').is_hidden()
     assert nav.locator("[aria-disabled=true]").count() == 0
     assert page.locator("#schedule, .session").count() == 0
-    nav.get_by_role("link", name="Speakers", exact=True).click()
-    assert page.url.endswith("#speakers")
+    assert nav.get_by_role("link", name="Speakers", exact=True).count() == 0
     assert page.locator(".plenary .speaker-card").count() == 3
     assert page.locator(".invited .speaker-card").count() == 6
     assert page.locator(".speaker-name").all_text_contents() == ["Speaker TBC"] * 9
