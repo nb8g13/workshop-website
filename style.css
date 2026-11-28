@@ -519,7 +519,7 @@ dialog h2 { margin: 0; font: 400 34px/1.1 var(--serif); letter-spacing: -.02em; 
 .submission-guidelines { padding-top: clamp(40px, 4vw, 56px); background: var(--sky); color: var(--ox-blue); }
 .guidelines-panel { padding: clamp(16px, 3vw, 40px); color: inherit; }
 .guidelines-panel .team-title { margin-bottom: 32px; }
-.guidelines-copy { max-width: 84ch; }
+.guidelines-copy { width: 100%; }
 .guidelines-copy h3 { margin: 40px 0 16px; font: 500 clamp(24px, 2.5vw, 30px)/1.25 var(--serif); }
 .guidelines-copy h3:first-child { margin-top: 0; }
 .guidelines-copy p { margin: 16px 0; }
