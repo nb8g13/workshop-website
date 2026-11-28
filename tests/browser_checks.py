@@ -31,9 +31,9 @@ with sync_playwright() as p:
     assert page.locator(".hero-media img").get_attribute("src") == "assets/venue-exterior.jpg"
     assert page.locator(".partner-row a").evaluate_all("links => links.map(link => link.getAttribute('href'))") == ["https://www.cs.ox.ac.uk", "https://bold-lab.ai", "https://www.sofair.uk", "https://www.ellis.ox.ac.uk", "https://decentralized-ai.org"]
     nav = page.get_by_role("navigation", name="Main navigation")
-    assert nav.get_by_role("link").all_text_contents() == ["Speakers", "CFP", "Getting Here", "Organisers"]
+    assert nav.get_by_role("link").all_text_contents() == ["Speakers", "Submit", "Organisers"]
     assert nav.locator('a[href="schedule.html"]').is_hidden()
-    assert nav.locator("[aria-disabled=true]").count() == 1
+    assert nav.locator("[aria-disabled=true]").count() == 0
     assert page.locator("#schedule, .session").count() == 0
     nav.get_by_role("link", name="Speakers", exact=True).click()
     assert page.url.endswith("#speakers")
@@ -100,11 +100,11 @@ with sync_playwright() as p:
     touch_page.close()
 
     # CFP: compact banner and a working navigation link, ready for future content.
-    page.get_by_role("navigation").get_by_role("link", name="CFP", exact=True).click()
+    page.get_by_role("navigation").get_by_role("link", name="Submit", exact=True).click()
     assert page.url.endswith("/cfp.html")
     assert page.get_by_role("heading", name="Call For Papers", exact=True).is_visible()
     assert page.locator(".hero-media img").get_attribute("src") == "assets/cfp-terrace-quad.jpg"
-    assert page.get_by_role("navigation").get_by_role("link", name="CFP", exact=True).get_attribute("aria-current") == "page"
+    assert page.get_by_role("navigation").get_by_role("link", name="Submit", exact=True).get_attribute("aria-current") == "page"
     assert page.locator(".dates-note").count() == 0
     for label, message in [("Submission Site", "A link to the submission site will be announced at a later date"), ("Latex Template", "The latex template will be released at a later date.")]:
         button = page.locator(".hero").get_by_role("button", name=label, exact=True)
