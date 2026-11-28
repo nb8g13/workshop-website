@@ -121,8 +121,9 @@ with sync_playwright() as p:
     expect(page.get_by_role("heading", name="Submission Guidelines", exact=True)).to_be_visible()
     assert page.locator(".guidelines-copy h3").all_text_contents() == ["Submission Process", "Review Process", "Submission Policy", "Attendance"]
     assert page.locator(".workshop-topics > li").count() == 7
-    assert page.locator(".submission-guidelines").evaluate("el => getComputedStyle(el).backgroundColor") == "rgb(185, 214, 242)"
-    assert page.locator(".submission-guidelines").bounding_box()["width"] == page.viewport_size["width"]
+    assert page.locator(".guidelines-panel").evaluate("el => getComputedStyle(el).backgroundColor") == "rgb(185, 214, 242)"
+    assert page.locator(".guidelines-panel").bounding_box()["width"] < page.viewport_size["width"]
+    assert page.locator(".guidelines-panel .cfp-bottom-actions .button").count() == 2
     page.get_by_role("button", name="OxSAS’27 submission format", exact=True).click()
     expect(page.locator("#dialog-copy")).to_have_text("The latex template will be released at a later date.")
     page.keyboard.press("Escape")
