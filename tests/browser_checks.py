@@ -119,7 +119,7 @@ with sync_playwright() as p:
     page.get_by_role("button", name="Back to the call for papers", exact=True).click()
     expect(page.get_by_role("dialog")).not_to_be_visible()
     expect(page.get_by_role("heading", name="Submission Guidelines", exact=True)).to_be_visible()
-    assert page.locator(".guidelines-copy h3").all_text_contents() == ["Core Workshop Topics:", "Submission Process", "Review Process", "Extended Abstract Submission Policy", "Attendance"]
+    assert page.locator(".guidelines-copy h3").all_text_contents() == ["Submission Process", "Review Process", "Extended Abstract Submission Policy", "Attendance"]
     assert page.locator(".workshop-topics > li").count() == 7
     assert page.locator(".submission-guidelines").evaluate("el => getComputedStyle(el).backgroundColor") == "rgb(185, 214, 242)"
     assert page.locator(".submission-guidelines").bounding_box()["width"] == page.viewport_size["width"]
