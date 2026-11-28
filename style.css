@@ -515,18 +515,29 @@ dialog h2 { margin: 0; font: 400 34px/1.1 var(--serif); letter-spacing: -.02em; 
   .dates-table th:nth-child(3) { width: 30%; }
 }
 
-/* CFP submission guidance. */
-.submission-guidelines { padding-top: clamp(40px, 4vw, 56px); background: var(--sky); color: var(--ox-blue); }
-.guidelines-panel { padding: clamp(16px, 3vw, 40px); color: inherit; }
-.guidelines-panel .team-title { margin-bottom: 32px; }
+/* CFP topics and submission guidance. */
+.submission-guidelines { padding-block: clamp(48px, 6vw, 80px); background: var(--sky); color: var(--ox-blue); }
+.guidelines-panel .team-title { margin-bottom: 24px; }
 .guidelines-copy { width: 100%; }
-.guidelines-copy h3 { margin: 40px 0 16px; font: 500 clamp(24px, 2.5vw, 30px)/1.25 var(--serif); }
-.guidelines-copy h3:first-child { margin-top: 0; }
-.guidelines-copy p { margin: 16px 0; }
-.guidelines-copy ul { margin: 16px 0; padding-left: 24px; }
-.guidelines-copy li + li { margin-top: 10px; }
-.guidelines-copy ul ul { margin: 8px 0 20px; }
-.guidelines-copy strong { font-weight: 600; }
+.guidelines-copy p { margin: 0 0 24px; }
+.workshop-topics { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 48px; margin: 36px 0 20px; padding: 0; list-style: none; }
+.topic-card { padding: 24px 0; border-top: 1px solid rgba(0, 33, 71, .3); }
+.topic-card:last-child:nth-child(odd) { grid-column: 1 / -1; }
+.topic-card h3 { margin: 0 0 14px; font: 500 clamp(25px, 2.5vw, 31px)/1.2 var(--serif); letter-spacing: -.01em; }
+.topic-card p { margin: 0; }
 .guidelines-copy > :last-child { margin-bottom: 0; }
+.submission-details { background: var(--shell); }
+.submission-detail { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: 48px; padding-block: 40px; border-bottom: 1px solid var(--rule); }
+.submission-detail:first-child { padding-top: 0; }
+.submission-detail h2 { margin: 0; font: 400 clamp(28px, 3vw, 38px)/1.15 var(--serif); letter-spacing: -.02em; }
+.submission-detail-copy ul { margin: 0; padding-left: 22px; }
+.submission-detail-copy li + li { margin-top: 14px; }
+.submission-detail-copy strong { font-weight: 600; }
+.cfp-bottom-actions { margin-top: 36px; }
+.cfp-bottom-actions .cfp-resources { margin-top: 0; }
 .guidelines-template-link { display: inline; padding: 0; border: 0; background: transparent; color: inherit; font: inherit; font-weight: 600; text-align: left; text-decoration: underline; text-underline-offset: .15em; }
 .guidelines-template-link:hover { color: var(--royal); }
+@media (max-width: 760px) {
+  .workshop-topics { grid-template-columns: minmax(0, 1fr); }
+  .submission-detail { grid-template-columns: minmax(0, 1fr); gap: 24px; padding-block: 32px; }
+}

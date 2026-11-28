@@ -107,7 +107,7 @@ with sync_playwright() as p:
     assert page.get_by_role("navigation").get_by_role("link", name="CFP", exact=True).get_attribute("aria-current") == "page"
     assert page.locator(".dates-note").count() == 0
     for label, message in [("Submission Site", "A link to the submission site will be announced at a later date"), ("Latex Template", "The latex template will be released at a later date.")]:
-        button = page.get_by_role("button", name=label, exact=True)
+        button = page.locator(".hero").get_by_role("button", name=label, exact=True)
         button.click()
         expect(page.get_by_role("dialog")).to_be_visible()
         expect(page.locator("#dialog-title")).to_have_text(label)
@@ -115,12 +115,19 @@ with sync_playwright() as p:
         page.keyboard.press("Escape")
         expect(page.get_by_role("dialog")).not_to_be_visible()
         expect(button).to_be_focused()
-    page.get_by_role("button", name="Submission Site", exact=True).click()
+    page.locator(".hero").get_by_role("button", name="Submission Site", exact=True).click()
     page.get_by_role("button", name="Back to the call for papers", exact=True).click()
     expect(page.get_by_role("dialog")).not_to_be_visible()
     expect(page.get_by_role("heading", name="Submission Guidelines", exact=True)).to_be_visible()
-    assert page.locator(".guidelines-copy h3").all_text_contents() == ["Submission Process", "Review Process", "Submission Policy", "Attendance"]
+    assert page.locator(".submission-detail h2").all_text_contents() == ["Submission Process", "Review Process", "Submission Policy", "Attendance"]
     assert page.locator(".workshop-topics > li").count() == 7
+    assert page.locator(".workshop-topics").evaluate("el => getComputedStyle(el).gridTemplateColumns.split(' ').length") == 2
+    assert page.locator(".submission-detail").count() == 4
+    for label in ("Submission Site", "Latex Template"):
+        page.locator(".cfp-bottom-actions").get_by_role("button", name=label, exact=True).click()
+        expect(page.get_by_role("dialog")).to_be_visible()
+        page.keyboard.press("Escape")
+
     assert page.locator(".submission-guidelines").evaluate("el => getComputedStyle(el).backgroundColor") == "rgb(185, 214, 242)"
     assert page.locator(".submission-guidelines").bounding_box()["width"] == page.viewport_size["width"]
     page.get_by_role("button", name="OxSAS’27 submission format", exact=True).click()
@@ -147,11 +154,11 @@ with sync_playwright() as p:
     check_images_and_overflow(page, "cfp")
     assert page.locator(".hero").bounding_box()["height"] == 360
     assert page.locator(".hero .cfp-resources .button").count() == 2
-    assert page.locator(".cfp-resources").bounding_box()["y"] > page.locator("h1").bounding_box()["y"] + page.locator("h1").bounding_box()["height"]
+    assert page.locator(".hero .cfp-resources").bounding_box()["y"] > page.locator("h1").bounding_box()["y"] + page.locator("h1").bounding_box()["height"]
     page.screenshot(path="/private/tmp/oxsas-cfp-desktop.png", full_page=True)
     page.set_viewport_size({"width": 390, "height": 844})
     assert page.locator(".header-nav").bounding_box()["y"] + page.locator(".header-nav").bounding_box()["height"] < page.locator("h1").bounding_box()["y"]
-    assert page.locator(".cfp-resources").bounding_box()["y"] + page.locator(".cfp-resources").bounding_box()["height"] <= page.locator(".hero").bounding_box()["height"]
+    assert page.locator(".hero .cfp-resources").bounding_box()["y"] + page.locator(".hero .cfp-resources").bounding_box()["height"] <= page.locator(".hero").bounding_box()["height"]
     page.screenshot(path="/private/tmp/oxsas-cfp-mobile.png", full_page=True)
     page.set_viewport_size({"width": 1440, "height": 1000})
 
