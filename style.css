@@ -497,13 +497,13 @@ dialog h2 { margin: 0; font: 400 34px/1.1 var(--serif); letter-spacing: -.02em; 
 
 /* CFP milestones and AoE countdowns. */
 .key-dates { padding-top: clamp(40px, 4vw, 56px); padding-bottom: 40px; }
-.key-dates-panel { padding: clamp(16px, 3vw, 40px); background: var(--lavender); color: var(--ox-blue); }
+.key-dates-panel { padding: clamp(16px, 3vw, 40px); background: var(--ox-blue); color: #fff; }
 .key-dates .team-title { margin-bottom: 24px; color: inherit; }
 .cfp-resources { display: flex; flex-wrap: wrap; gap: 12px; width: fit-content; max-width: 100%; margin: 24px 0 0; }
 .cfp-resources .button { flex: 0 0 auto; white-space: nowrap; }
 .dates-table { width: 100%; border-collapse: collapse; text-align: left; color: inherit; }
 .dates-table th, .dates-table td { padding: 12px 24px 12px 0; vertical-align: middle; }
-.dates-table tbody tr:not(:last-child) > * { border-bottom: 1px solid rgba(0, 33, 71, .3); }
+.dates-table tbody tr:not(:last-child) > * { border-bottom: 1px solid #fff; }
 .dates-table tbody th { font-weight: 500; }
 .dates-table tr > :last-child { padding-right: 0; }
 .date-countdown { color: inherit; font: inherit; font-weight: 400; font-variant-numeric: tabular-nums; }
