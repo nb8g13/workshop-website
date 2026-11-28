@@ -118,6 +118,13 @@ with sync_playwright() as p:
     page.get_by_role("button", name="Submission Site", exact=True).click()
     page.get_by_role("button", name="Back to the call for papers", exact=True).click()
     expect(page.get_by_role("dialog")).not_to_be_visible()
+    expect(page.get_by_role("heading", name="Submission Guidelines", exact=True)).to_be_visible()
+    assert page.locator(".guidelines-copy h3").all_text_contents() == ["Core Workshop Topics:", "Submission Process", "Review Process", "Extended Abstract Submission Policy", "Attendance"]
+    assert page.locator(".workshop-topics > li").count() == 7
+    assert page.locator(".guidelines-panel").evaluate("el => getComputedStyle(el).backgroundColor") == "rgb(185, 214, 242)"
+    page.get_by_role("button", name="OxSAS’27 submission format", exact=True).click()
+    expect(page.locator("#dialog-copy")).to_have_text("The latex template will be released at a later date.")
+    page.keyboard.press("Escape")
     from datetime import datetime, timezone
     page.clock.install(time=datetime(2026, 11, 27, 12, tzinfo=timezone.utc))
     page.clock.pause_at(datetime(2026, 11, 27, 12, 0, 1, tzinfo=timezone.utc))
@@ -131,8 +138,8 @@ with sync_playwright() as p:
     assert page.locator(".key-dates-panel").evaluate("el => getComputedStyle(el).color") == "rgb(0, 33, 71)"
     assert page.locator(".key-dates .team-title").evaluate("el => getComputedStyle(el, '::after').content") == "none"
     assert page.locator(".dates-table tbody tr").first.locator("th").evaluate("el => getComputedStyle(el).borderBottomColor") == "rgba(0, 33, 71, 0.3)"
-    assert page.locator(".dates-table time").all_text_contents() == ["1st December 2026", "29th January 2027", "19th February 2027", "28th February 2027", "26th March 2027", "8th April 2027"]
-    assert page.locator("[data-countdown]").evaluate_all("els => els.map(el => el.dataset.countdown)") == ["2026-12-02T12:00:00Z", "2027-01-30T12:00:00Z", "2027-02-20T12:00:00Z", "2027-03-01T12:00:00Z", "2027-03-27T12:00:00Z", "2027-04-09T12:00:00Z"]
+    assert page.locator(".dates-table time").all_text_contents() == ["1st December 2026", "22nd January 2027", "19th February 2027", "28th February 2027", "26th March 2027", "8th April 2027"]
+    assert page.locator("[data-countdown]").evaluate_all("els => els.map(el => el.dataset.countdown)") == ["2026-12-02T12:00:00Z", "2027-01-23T12:00:00Z", "2027-02-20T12:00:00Z", "2027-03-01T12:00:00Z", "2027-03-27T12:00:00Z", "2027-04-09T12:00:00Z"]
     expect(page.locator("[data-countdown]").first).to_have_text("00 weeks 04 days 23:59:59")
     page.clock.fast_forward(60000)
     expect(page.locator("[data-countdown]").first).to_have_text("00 weeks 04 days 23:58:59")

@@ -496,7 +496,7 @@ dialog h2 { margin: 0; font: 400 34px/1.1 var(--serif); letter-spacing: -.02em; 
 @media (max-width: 640px) { .page-cfp .hero { min-height: 420px; } }
 
 /* CFP milestones and AoE countdowns. */
-.key-dates { padding-top: clamp(40px, 4vw, 56px); }
+.key-dates { padding-top: clamp(40px, 4vw, 56px); padding-bottom: 40px; }
 .key-dates-panel { padding: clamp(16px, 3vw, 40px); background: var(--lavender); color: var(--ox-blue); }
 .key-dates .team-title { margin-bottom: 24px; color: inherit; }
 .cfp-resources { display: flex; flex-wrap: wrap; gap: 12px; width: fit-content; max-width: 100%; margin: 24px 0 0; }
@@ -514,3 +514,19 @@ dialog h2 { margin: 0; font: 400 34px/1.1 var(--serif); letter-spacing: -.02em; 
   .dates-table th:nth-child(2) { width: 34%; }
   .dates-table th:nth-child(3) { width: 30%; }
 }
+
+/* CFP submission guidance. */
+.submission-guidelines { padding-top: 0; }
+.guidelines-panel { padding: clamp(16px, 3vw, 40px); background: var(--sky); color: var(--ox-blue); }
+.guidelines-panel .team-title { margin-bottom: 32px; }
+.guidelines-copy { max-width: 84ch; }
+.guidelines-copy h3 { margin: 40px 0 16px; font: 500 clamp(24px, 2.5vw, 30px)/1.25 var(--serif); }
+.guidelines-copy h3:first-child { margin-top: 0; }
+.guidelines-copy p { margin: 16px 0; }
+.guidelines-copy ul { margin: 16px 0; padding-left: 24px; }
+.guidelines-copy li + li { margin-top: 10px; }
+.guidelines-copy ul ul { margin: 8px 0 20px; }
+.guidelines-copy strong { font-weight: 600; }
+.guidelines-copy > :last-child { margin-bottom: 0; }
+.guidelines-template-link { display: inline; padding: 0; border: 0; background: transparent; color: inherit; font: inherit; font-weight: 600; text-align: left; text-decoration: underline; text-underline-offset: .15em; }
+.guidelines-template-link:hover { color: var(--royal); }
