@@ -165,7 +165,7 @@ button { font: inherit; color: inherit; cursor: pointer; -webkit-tap-highlight-c
 .endorsements { background: #fff; border-bottom: 1px solid var(--rule); }
 .endorse-inner { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 48px; padding-block: 28px; }
 .endorsements .eyebrow { margin: 0; }
-.partner-row { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); margin: 0; padding: 0; list-style: none; }
+.partner-row { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); margin: 0; padding: 0; list-style: none; }
 .partner-row li { display: flex; align-items: center; justify-content: center; height: 76px; padding-inline: 16px; border-left: 1px solid var(--rule); }
 .partner-logo { display: block; width: 100%; max-width: 172px; height: 52px; object-fit: contain; }
 
