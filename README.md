@@ -24,7 +24,7 @@ For the custom domain, first configure `oxsas.org` in GitHub Pages settings, the
 
 ## Editing
 
-- `index.html`: hero, endorsements, about, speakers, attend/contribute cards, footer.
+- `index.html`: hero, endorsements, about, speakers, attend/contribute cards, footer. The Speakers section is **hidden** (`hidden` attribute) until speakers are confirmed; remove the attribute to show it.
 - `schedule.html`: the schedule page. It is **unlisted**: reachable at `/schedule.html`, marked `noindex`, and not shown in the homepage navigation. To publish it, remove `hidden` from the Schedule link in `index.html`'s navigation.
 - `app.js`: the homepage speaker list (`speakers`, fill in `name`, `affiliation` and optionally `photo` as speakers confirm), both days' provisional programme, day tabs and the Call for Papers dialog.
 - `style.css`: palette tokens at the top, then layout by section.

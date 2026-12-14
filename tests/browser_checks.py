@@ -36,9 +36,7 @@ with sync_playwright() as p:
     assert nav.locator("[aria-disabled=true]").count() == 0
     assert page.locator("#schedule, .session").count() == 0
     assert nav.get_by_role("link", name="Speakers", exact=True).count() == 0
-    assert page.locator(".plenary .speaker-card").count() == 3
-    assert page.locator(".invited .speaker-card").count() == 6
-    assert page.locator(".speaker-name").all_text_contents() == ["Speaker TBC"] * 9
+    assert page.locator("#speakers").is_hidden()  # hidden until speakers are confirmed
     for name in ("application form", "Apply for an Invitation"):
         link = page.get_by_role("link", name=name, exact=True)
         assert link.is_visible()
