@@ -171,6 +171,14 @@ button { font: inherit; color: inherit; cursor: pointer; -webkit-tap-highlight-c
 
 /* ---------- Sections ---------- */
 .section { padding-block: var(--section-pad); }
+/* While the Speakers section is hidden, About and Get Involved share a background:
+   halve the gap between them and separate them with a thin rule. Reverts automatically when Speakers is shown. */
+.about:has(+ .speakers[hidden]) { padding-bottom: calc(var(--section-pad) / 2); }
+.speakers[hidden] + .get-involved { padding-top: 0; }
+.speakers[hidden] + .get-involved > .container::before {
+  content: ''; display: block; height: 1px; background: var(--rule);
+  margin-bottom: calc(var(--section-pad) / 2);
+}
 .section-head {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 400px);
