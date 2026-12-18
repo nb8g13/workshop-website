@@ -5,6 +5,7 @@ Run with a local server at http://127.0.0.1:8000 and Playwright installed.
 from playwright.sync_api import sync_playwright, expect
 
 BASE = "http://127.0.0.1:8000"
+LATEX_TEMPLATE_URL = "https://www.overleaf.com/latex/templates/oxford-workshop-on-agent-safety-alignment-and-security-oxsas-2027-template/yjjrwyvhktky"
 TBA = "We are in the process of finalising speakers, who will be announced closer to the workshop start date."
 LUNCH = "A complimentary buffet lunch will be provided to all attendees on both days of the workshop in the centre's foyer. The dietary requirements of attendees will be accounted for. Of course, attendees are free to explore Oxford or the college grounds during lunch time!"
 
@@ -103,16 +104,16 @@ with sync_playwright() as p:
     assert page.locator(".hero-media img").get_attribute("src") == "assets/cfp-terrace-quad.jpg"
     assert page.get_by_role("navigation").get_by_role("link", name="Submit", exact=True).get_attribute("aria-current") == "page"
     assert page.locator(".dates-note").count() == 0
-    for label, message in [("Submission Site", "A link to the submission site will be announced at a later date"), ("Latex Template", "The latex template will be released at a later date.")]:
-        button = page.locator(".hero").get_by_role("button", name=label, exact=True)
-        button.click()
-        expect(page.get_by_role("dialog")).to_be_visible()
-        expect(page.locator("#dialog-title")).to_have_text(label)
-        expect(page.locator("#dialog-copy")).to_have_text(message)
-        page.keyboard.press("Escape")
-        expect(page.get_by_role("dialog")).not_to_be_visible()
-        expect(button).to_be_focused()
-    page.locator(".hero").get_by_role("button", name="Submission Site", exact=True).click()
+    submission_button = page.locator(".hero").get_by_role("button", name="Submission Site", exact=True)
+    submission_button.click()
+    expect(page.get_by_role("dialog")).to_be_visible()
+    expect(page.locator("#dialog-title")).to_have_text("Submission Site")
+    expect(page.locator("#dialog-copy")).to_have_text("A link to the submission site will be announced at a later date")
+    page.keyboard.press("Escape")
+    expect(page.get_by_role("dialog")).not_to_be_visible()
+    expect(submission_button).to_be_focused()
+    expect(page.locator(".hero").get_by_role("link", name="LaTeX Template", exact=True)).to_have_attribute("href", LATEX_TEMPLATE_URL)
+    submission_button.click()
     page.get_by_role("button", name="Back to the call for papers", exact=True).click()
     expect(page.get_by_role("dialog")).not_to_be_visible()
     expect(page.get_by_role("heading", name="Submission Guidelines", exact=True)).to_be_visible()
@@ -121,13 +122,12 @@ with sync_playwright() as p:
     assert page.locator(".guidelines-panel").evaluate("el => getComputedStyle(el).backgroundColor") == "rgb(185, 214, 242)"
     assert page.locator(".guidelines-panel").bounding_box()["width"] < page.viewport_size["width"]
     assert page.locator(".guidelines-panel .cfp-bottom-actions .button").count() == 2
-    page.get_by_role("button", name="OxSAS’27 submission format", exact=True).click()
-    expect(page.locator("#dialog-copy")).to_have_text("The latex template will be released at a later date.")
+    expect(page.get_by_role("link", name="OxSAS’27 submission format", exact=True)).to_have_attribute("href", LATEX_TEMPLATE_URL)
+    bottom_actions = page.locator(".cfp-bottom-actions")
+    expect(bottom_actions.get_by_role("link", name="LaTeX Template", exact=True)).to_have_attribute("href", LATEX_TEMPLATE_URL)
+    bottom_actions.get_by_role("button", name="Submission Site", exact=True).click()
+    expect(page.get_by_role("dialog")).to_be_visible()
     page.keyboard.press("Escape")
-    for label in ("Submission Site", "Latex Template"):
-        page.locator(".cfp-bottom-actions").get_by_role("button", name=label, exact=True).click()
-        expect(page.get_by_role("dialog")).to_be_visible()
-        page.keyboard.press("Escape")
     from datetime import datetime, timezone
     page.clock.install(time=datetime(2026, 11, 27, 12, tzinfo=timezone.utc))
     page.clock.pause_at(datetime(2026, 11, 27, 12, 0, 1, tzinfo=timezone.utc))
